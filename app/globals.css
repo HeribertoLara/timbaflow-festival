@@ -1,0 +1,176 @@
+:root {
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background: oklch(18% 0.03 250);
+  color: oklch(98% 0.005 90);
+}
+
+@keyframes tf-bob {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(10px);
+  }
+}
+
+@keyframes tf-pulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 oklch(52% 0.19 25 / 0.55);
+  }
+  70% {
+    box-shadow: 0 0 0 16px oklch(52% 0.19 25 / 0);
+  }
+}
+
+@keyframes tf-in {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes tf-letter {
+  0% {
+    opacity: 0;
+    transform: translateY(14px) scale(0.8);
+    filter: blur(6px);
+  }
+  60% {
+    filter: blur(0px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    filter: blur(0);
+  }
+}
+
+@keyframes tf-tide {
+  0% {
+    opacity: 0;
+    filter: blur(18px) saturate(0.5);
+    clip-path: polygon(
+      0% 105%,
+      8% 112%,
+      16% 105%,
+      24% 112%,
+      32% 105%,
+      40% 112%,
+      48% 105%,
+      56% 112%,
+      64% 105%,
+      72% 112%,
+      80% 105%,
+      88% 112%,
+      96% 105%,
+      100% 105%,
+      100% 130%,
+      0% 130%
+    );
+  }
+  55% {
+    opacity: 1;
+    filter: blur(4px) saturate(0.85);
+  }
+  100% {
+    opacity: 1;
+    filter: blur(0) saturate(1);
+    clip-path: polygon(
+      0% -25%,
+      8% -18%,
+      16% -25%,
+      24% -18%,
+      32% -25%,
+      40% -18%,
+      48% -25%,
+      56% -18%,
+      64% -25%,
+      72% -18%,
+      80% -25%,
+      88% -18%,
+      96% -25%,
+      100% -25%,
+      100% 130%,
+      0% 130%
+    );
+  }
+}
+
+@keyframes tf-ripple {
+  0% {
+    transform: scale(0.6);
+    opacity: 0.6;
+  }
+  100% {
+    transform: scale(1.6);
+    opacity: 0;
+  }
+}
+
+::selection {
+  background: oklch(52% 0.19 25);
+  color: white;
+}
+
+.tf-carousel-track::-webkit-scrollbar {
+  display: none;
+}
+
+@media (max-width: 720px) {
+  [data-nav-links] {
+    display: none !important;
+  }
+  [data-nav-burger] {
+    display: flex !important;
+  }
+}
+
+.tf-artist-card {
+  transition:
+    transform 0.5s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.5s ease;
+}
+.tf-artist-card:hover {
+  transform: translateY(-10px) scale(1.03);
+  box-shadow: 0 24px 50px oklch(0% 0 0 / 0.4);
+}
+.tf-artist-card img {
+  transition: transform 0.7s ease;
+}
+.tf-artist-card:hover img {
+  transform: scale(1.08);
+}
+
+.tf-carousel-btn {
+  transition: background 0.2s;
+}
+.tf-carousel-btn:hover {
+  background: oklch(52% 0.19 25);
+}
+
+.tf-day-card {
+  transition:
+    transform 0.4s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.4s ease,
+    aspect-ratio 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.tf-day-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 20px 40px oklch(0% 0 0 / 0.35);
+}
