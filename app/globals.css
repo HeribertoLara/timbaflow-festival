@@ -156,76 +156,16 @@ body {
   background: oklch(52% 0.19 25 / 0.25);
 }
 
-@keyframes tf-orbit-1 {
+@keyframes tf-flow-bg {
   0% {
-    transform: translate(0, 0) scale(1);
+    background-position: 0% 50%;
   }
   50% {
-    transform: translate(120px, -80px) scale(1.2);
+    background-position: 100% 50%;
   }
   100% {
-    transform: translate(0, 0) scale(1);
+    background-position: 0% 50%;
   }
-}
-
-@keyframes tf-orbit-2 {
-  0% {
-    transform: translate(0, 0) scale(1);
-  }
-  50% {
-    transform: translate(-140px, 100px) scale(0.9);
-  }
-  100% {
-    transform: translate(0, 0) scale(1);
-  }
-}
-
-@keyframes tf-orbit-3 {
-  0% {
-    transform: translate(0, 0) scale(1);
-  }
-  50% {
-    transform: translate(100px, 120px) scale(1.1);
-  }
-  100% {
-    transform: translate(0, 0) scale(1);
-  }
-}
-
-.tf-orb {
-  position: absolute;
-  border-radius: 50%;
-  filter: blur(40px);
-  mix-blend-mode: screen;
-}
-
-.tf-orb-1 {
-  width: 200px;
-  height: 200px;
-  background: oklch(70% 0.13 220 / 0.3);
-  top: -50px;
-  left: 10%;
-  animation: tf-orbit-1 8s ease-in-out infinite;
-}
-
-.tf-orb-2 {
-  width: 180px;
-  height: 180px;
-  background: oklch(60% 0.12 200 / 0.25);
-  top: 60%;
-  right: 15%;
-  animation: tf-orbit-2 10s ease-in-out infinite;
-  animation-delay: -2s;
-}
-
-.tf-orb-3 {
-  width: 150px;
-  height: 150px;
-  background: oklch(52% 0.15 25 / 0.2);
-  bottom: 10%;
-  left: 20%;
-  animation: tf-orbit-3 9s ease-in-out infinite;
-  animation-delay: -4s;
 }
 
 .tf-carousel-track::-webkit-scrollbar {

@@ -11,20 +11,18 @@ export default function Intro() {
     <section
       ref={ref}
       style={{
-        ...revealStyle(revealed),
         maxWidth: 900,
         margin: "0 auto",
         padding: "140px 24px",
         textAlign: "center",
-        background: "oklch(97% 0.015 95)",
+        background: "linear-gradient(135deg, oklch(95% 0.02 90), oklch(90% 0.04 200), oklch(88% 0.06 195), oklch(92% 0.03 210), oklch(95% 0.02 90))",
+        backgroundSize: "200% 200%",
+        animation: "tf-flow-bg 8s ease infinite",
         position: "relative",
         overflow: "hidden",
       }}
     >
-      <div className="tf-orb tf-orb-1" />
-      <div className="tf-orb tf-orb-2" />
-      <div className="tf-orb tf-orb-3" />
-      <div style={{ position: "relative", zIndex: 1 }}>
+      <div style={{ ...revealStyle(revealed), position: "relative", zIndex: 1 }}>
       <div
         style={{
           fontSize: 12,
