@@ -1,15 +1,64 @@
 "use client";
 
+import { useEffect, useRef, useState } from "react";
 import { useTranslations } from "next-intl";
 import { useReveal, revealStyle } from "./useReveal";
+
+const TITLE_START = { l: 52, c: 0.19, h: 25 }; // coral
+const TITLE_END = { l: 38, c: 0.14, h: 235 }; // azul
+
+function lerp(a: number, b: number, t: number) {
+  return a + (b - a) * t;
+}
+
+function titleColor(progress: number) {
+  const l = lerp(TITLE_START.l, TITLE_END.l, progress);
+  const c = lerp(TITLE_START.c, TITLE_END.c, progress);
+  const h = lerp(TITLE_START.h, TITLE_END.h, progress);
+  return `oklch(${l}% ${c} ${h})`;
+}
 
 export default function Intro() {
   const t = useTranslations("intro");
   const { ref, revealed } = useReveal<HTMLElement>();
+  const scrollRef = useRef<HTMLElement | null>(null);
+  const [progress, setProgress] = useState(0);
+
+  useEffect(() => {
+    const node = scrollRef.current;
+    if (!node) return;
+
+    let ticking = false;
+    const update = () => {
+      ticking = false;
+      const rect = node.getBoundingClientRect();
+      const vh = window.innerHeight;
+      const raw = (vh - rect.top) / (vh + rect.height);
+      setProgress(Math.min(1, Math.max(0, raw)));
+    };
+    const onScroll = () => {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(update);
+    };
+
+    update();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+    };
+  }, []);
+
+  const setRefs = (node: HTMLElement | null) => {
+    ref.current = node;
+    scrollRef.current = node;
+  };
 
   return (
     <section
-      ref={ref}
+      ref={setRefs}
       style={{
         width: "100%",
         padding: "140px 24px",
@@ -42,7 +91,8 @@ export default function Intro() {
           lineHeight: 1.05,
           letterSpacing: 1,
           margin: "0 0 24px",
-          color: "oklch(20% 0.06 250)",
+          color: titleColor(progress),
+          transition: "color 0.1s linear",
         }}
       >
         {t("heading1")}
