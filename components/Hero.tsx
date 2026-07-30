@@ -12,6 +12,7 @@ function TitlePath({
   fontSize,
   letterSpacing,
   fill,
+  fontFamily = "var(--font-title)",
 }: {
   id: string;
   letters: string[];
@@ -20,11 +21,12 @@ function TitlePath({
   fontSize: number;
   letterSpacing: number;
   fill: string;
+  fontFamily?: string;
 }) {
   return (
     <text
       style={{
-        fontFamily: "var(--font-title)",
+        fontFamily,
         fontWeight: 700,
         fontSize,
         letterSpacing,
@@ -151,6 +153,7 @@ export default async function Hero() {
             fontSize={13}
             letterSpacing={6}
             fill="oklch(75% 0.17 25)"
+            fontFamily="var(--font-script)"
           />
         </svg>
         <div
