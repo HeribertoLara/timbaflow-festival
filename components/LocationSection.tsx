@@ -1,18 +1,20 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import { THE_PALM_COORDS, THE_PALM_EMBED_SRC } from "@/lib/data";
 import { useReveal, revealStyle } from "./useReveal";
 
 const THE_PALM_MAPS_URL = `https://www.google.com/maps/search/?api=1&query=${THE_PALM_COORDS.lat}%2C${THE_PALM_COORDS.lng}`;
 
 export default function LocationSection() {
+  const t = useTranslations("location");
   const { ref, revealed } = useReveal<HTMLElement>();
 
   return (
     <section
       id="ubicacion"
       ref={ref}
-      style={{ ...revealStyle(revealed), padding: "120px 24px", background: "oklch(15% 0.03 250)" }}
+      style={{ ...revealStyle(revealed), padding: "120px 24px", background: "oklch(72% 0.08 200)" }}
     >
       <div
         style={{
@@ -35,7 +37,7 @@ export default function LocationSection() {
               marginBottom: 16,
             }}
           >
-            Ubicación / Location
+            {t("eyebrow")}
           </div>
           <h2
             style={{
@@ -45,18 +47,15 @@ export default function LocationSection() {
               letterSpacing: 1,
               margin: "0 0 20px",
               lineHeight: 1.05,
+              color: "oklch(20% 0.06 250)",
             }}
           >
-            HOTEL SEDE
+            {t("heading1")}
             <br />
-            THE PALM
+            {t("heading2")}
           </h2>
-          <p style={{ fontSize: 16, lineHeight: 1.7, color: "oklch(88% 0.02 90)", marginBottom: 24 }}>
-            Playa del Carmen, Quintana Roo, México.
-            <br />
-            <span style={{ opacity: 0.7, fontSize: "0.9em" }}>
-              Beachfront host hotel, Playa del Carmen, Mexico.
-            </span>
+          <p style={{ fontSize: 16, lineHeight: 1.7, color: "oklch(20% 0.06 250)", marginBottom: 24 }}>
+            {t("body")}
           </p>
           <a
             href={THE_PALM_MAPS_URL}
@@ -74,7 +73,7 @@ export default function LocationSection() {
               letterSpacing: 0.5,
             }}
           >
-            VER EN EL MAPA / VIEW ON MAP
+            {t("mapLink")}
           </a>
         </div>
         <div style={{ aspectRatio: "4/3", borderRadius: 20, overflow: "hidden" }}>
@@ -86,7 +85,7 @@ export default function LocationSection() {
             allowFullScreen
             loading="lazy"
             referrerPolicy="no-referrer-when-downgrade"
-            title="Mapa — The Palm at Playa"
+            title={t("mapEmbedTitle")}
           />
         </div>
       </div>

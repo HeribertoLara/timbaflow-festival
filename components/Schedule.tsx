@@ -1,10 +1,12 @@
 "use client";
 
 import { useState } from "react";
+import { useTranslations } from "next-intl";
 import { SCHEDULE_DAYS } from "@/lib/data";
 import { useReveal, revealStyle } from "./useReveal";
 
 export default function Schedule() {
+  const t = useTranslations("schedule");
   const { ref, revealed } = useReveal<HTMLElement>();
   const [openDays, setOpenDays] = useState<Record<string, boolean>>({});
 
@@ -15,7 +17,7 @@ export default function Schedule() {
       style={{
         ...revealStyle(revealed),
         padding: "120px 24px",
-        background: "linear-gradient(180deg, oklch(15% 0.03 250), oklch(22% 0.06 240))",
+        background: "linear-gradient(180deg, oklch(80% 0.06 200), oklch(72% 0.08 200))",
       }}
     >
       <div style={{ textAlign: "center", marginBottom: 56 }}>
@@ -29,7 +31,7 @@ export default function Schedule() {
             marginBottom: 16,
           }}
         >
-          Programa / Schedule
+          {t("eyebrow")}
         </div>
         <h2
           style={{
@@ -38,11 +40,12 @@ export default function Schedule() {
             fontSize: "clamp(36px,6vw,64px)",
             letterSpacing: 1,
             margin: 0,
+            color: "oklch(20% 0.06 250)",
           }}
         >
-          4 DÍAS DE FIESTA
+          {t("heading")}
         </h2>
-        <div style={{ fontSize: 14, opacity: 0.65, marginTop: 10 }}>4 Days of Celebration</div>
+        <div style={{ fontSize: 14, opacity: 0.65, marginTop: 10 }}>{t("subtext")}</div>
       </div>
 
       <div
@@ -74,7 +77,7 @@ export default function Schedule() {
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src={day.img}
-                alt={`${day.titleEs} — ${day.dateLabel}`}
+                alt={`${t(`days.${day.day}.title`)} — ${t(`days.${day.day}.dateLabel`)}`}
                 style={{
                   position: "absolute",
                   inset: 0,
@@ -112,7 +115,7 @@ export default function Schedule() {
                   letterSpacing: 1,
                 }}
               >
-                {day.dateLabel}
+                {t(`days.${day.day}.dateLabel`)}
               </div>
 
               <div style={{ position: "absolute", left: 20, right: 20, bottom: 20 }}>
@@ -126,7 +129,7 @@ export default function Schedule() {
                     marginBottom: 6,
                   }}
                 >
-                  Día {day.day}
+                  {t("dayLabel")} {day.day}
                 </div>
                 <div
                   style={{
@@ -137,10 +140,7 @@ export default function Schedule() {
                     lineHeight: 1.15,
                   }}
                 >
-                  {day.titleEs}
-                  <span style={{ display: "block", fontSize: 13, fontWeight: 500, opacity: 0.65 }}>
-                    {day.titleEn}
-                  </span>
+                  {t(`days.${day.day}.title`)}
                 </div>
 
                 <div
@@ -152,10 +152,7 @@ export default function Schedule() {
                   }}
                 >
                   <p style={{ fontSize: 13.5, lineHeight: 1.6, marginTop: 14, color: "oklch(90% 0.01 90)" }}>
-                    {day.descEs}
-                  </p>
-                  <p style={{ fontSize: 12, lineHeight: 1.5, opacity: 0.65, marginTop: 6 }}>
-                    {day.descEn}
+                    {t(`days.${day.day}.desc`)}
                   </p>
                   {day.mapsUrl && (
                     <a
@@ -178,14 +175,14 @@ export default function Schedule() {
                         padding: "8px 16px",
                       }}
                     >
-                      📍 VER EN EL MAPA / MAP
+                      📍 {t("mapButton")}
                     </a>
                   )}
                 </div>
 
                 {!open && (
                   <div style={{ fontSize: 11, opacity: 0.55, marginTop: 10, letterSpacing: 0.5 }}>
-                    Toca para ver más / Tap for details
+                    {t("tapHint")}
                   </div>
                 )}
               </div>
@@ -195,7 +192,7 @@ export default function Schedule() {
       </div>
 
       <p style={{ textAlign: "center", marginTop: 28, fontSize: 13, opacity: 0.6 }}>
-        Horario detallado por confirmar / Full timetable coming soon
+        {t("footerNote")}
       </p>
     </section>
   );

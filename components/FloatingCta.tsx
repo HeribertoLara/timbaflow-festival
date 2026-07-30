@@ -1,11 +1,15 @@
+import { getTranslations } from "next-intl/server";
 import { TICKET_URL } from "@/lib/data";
 
-export default function FloatingCta() {
+export default async function FloatingCta() {
+  const t = await getTranslations("floatingCta");
+
   return (
     <a
       href={TICKET_URL}
       target="_blank"
       rel="noopener"
+      className="tf-btn tf-btn-fill-aqua"
       style={{
         position: "fixed",
         right: "clamp(14px,3vw,32px)",
@@ -28,9 +32,9 @@ export default function FloatingCta() {
     >
       <span>🎟️</span>
       <span style={{ display: "flex", flexDirection: "column", lineHeight: 1.1 }}>
-        <span>COMPRA TU BOLETO</span>
+        <span>{t("line1")}</span>
         <span style={{ fontSize: 10, fontWeight: 600, opacity: 0.85, letterSpacing: 1 }}>
-          GET TICKETS NOW
+          {t("line2")}
         </span>
       </span>
     </a>

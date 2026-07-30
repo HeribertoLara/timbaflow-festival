@@ -1,10 +1,23 @@
 "use client";
 
 import { useState } from "react";
-import { FAQ_ITEMS } from "@/lib/data";
+import { useTranslations } from "next-intl";
+import { FULL_PASS_TIERS } from "@/lib/data";
+import { formatMxn, interpolate } from "@/lib/format";
 import { useReveal, revealStyle } from "./useReveal";
 
+type FaqEntry = { q: string; a: string };
+
+const priceValues = {
+  founderPrice: formatMxn(FULL_PASS_TIERS[0].priceMxn),
+  presale1Price: formatMxn(FULL_PASS_TIERS[1].priceMxn),
+  presale2Price: formatMxn(FULL_PASS_TIERS[2].priceMxn),
+  presale3Price: formatMxn(FULL_PASS_TIERS[3].priceMxn),
+};
+
 export default function Faq() {
+  const t = useTranslations("faq");
+  const items = t.raw("items") as FaqEntry[];
   const { ref, revealed } = useReveal<HTMLElement>();
   const [openIndex, setOpenIndex] = useState<number | null>(null);
 
@@ -14,7 +27,7 @@ export default function Faq() {
       style={{
         ...revealStyle(revealed),
         padding: "120px 24px 160px",
-        background: "linear-gradient(180deg, oklch(15% 0.03 250), oklch(20% 0.05 245))",
+        background: "linear-gradient(180deg, oklch(72% 0.08 200), oklch(65% 0.09 200))",
       }}
     >
       <div style={{ textAlign: "center", marginBottom: 48 }}>
@@ -28,7 +41,7 @@ export default function Faq() {
             marginBottom: 16,
           }}
         >
-          Preguntas Frecuentes / Frequently Asked Questions
+          {t("eyebrow")}
         </div>
         <h2
           style={{
@@ -37,13 +50,14 @@ export default function Faq() {
             fontSize: "clamp(34px,5vw,56px)",
             letterSpacing: 1,
             margin: 0,
+            color: "oklch(98% 0.005 90)",
           }}
         >
-          FAQ
+          {t("heading")}
         </h2>
       </div>
       <div style={{ maxWidth: 800, margin: "0 auto", display: "flex", flexDirection: "column", gap: 12 }}>
-        {FAQ_ITEMS.map((item, i) => {
+        {items.map((item, i) => {
           const open = openIndex === i;
           return (
             <div
@@ -72,7 +86,7 @@ export default function Faq() {
               </div>
               {open && (
                 <div style={{ padding: "0 24px 22px", fontSize: 14, lineHeight: 1.7, color: "oklch(85% 0.02 90)" }}>
-                  {item.a}
+                  {interpolate(item.a, priceValues)}
                 </div>
               )}
             </div>

@@ -1,5 +1,5 @@
 :root {
-  color-scheme: dark;
+  color-scheme: light;
 }
 
 * {
@@ -10,8 +10,8 @@ html,
 body {
   margin: 0;
   padding: 0;
-  background: oklch(18% 0.03 250);
-  color: oklch(98% 0.005 90);
+  background: oklch(97% 0.015 95);
+  color: oklch(20% 0.06 250);
 }
 
 @keyframes tf-bob {
@@ -126,6 +126,34 @@ body {
 ::selection {
   background: oklch(52% 0.19 25);
   color: white;
+}
+
+.tf-btn {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+.tf-btn::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: scaleY(0);
+  transform-origin: bottom;
+  transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+  z-index: 0;
+}
+.tf-btn:hover::before {
+  transform: scaleY(1);
+}
+.tf-btn > * {
+  position: relative;
+  z-index: 1;
+}
+.tf-btn-fill-aqua::before {
+  background: oklch(90% 0.06 200 / 0.4);
+}
+.tf-btn-fill-coral::before {
+  background: oklch(52% 0.19 25 / 0.25);
 }
 
 .tf-carousel-track::-webkit-scrollbar {

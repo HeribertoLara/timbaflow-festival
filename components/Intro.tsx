@@ -1,8 +1,10 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import { useReveal, revealStyle } from "./useReveal";
 
 export default function Intro() {
+  const t = useTranslations("intro");
   const { ref, revealed } = useReveal<HTMLElement>();
 
   return (
@@ -14,6 +16,7 @@ export default function Intro() {
         margin: "0 auto",
         padding: "140px 24px",
         textAlign: "center",
+        background: "oklch(97% 0.015 95)",
       }}
     >
       <div
@@ -26,7 +29,7 @@ export default function Intro() {
           marginBottom: 20,
         }}
       >
-        El Ritmo Cubano / The Cuban Rhythm
+        {t("eyebrow")}
       </div>
       <h2
         style={{
@@ -36,34 +39,22 @@ export default function Intro() {
           lineHeight: 1.05,
           letterSpacing: 1,
           margin: "0 0 24px",
+          color: "oklch(20% 0.06 250)",
         }}
       >
-        DE LA HABANA
-        <br />A LA RIVIERA MAYA
+        {t("heading1")}
+        <br />
+        {t("heading2")}
       </h2>
       <p
         style={{
           fontSize: "clamp(16px,2vw,19px)",
           lineHeight: 1.7,
-          color: "oklch(88% 0.02 90)",
+          color: "oklch(20% 0.06 250)",
           fontWeight: 500,
         }}
       >
-        Timba Flow reúne a los máximos exponentes de la salsa y timba cubana en la
-        arena de Playa del Carmen — clases de baile, shows en vivo y fiestas frente
-        al mar, cuatro días seguidos.
-      </p>
-      <p
-        style={{
-          fontSize: "clamp(14px,1.6vw,16px)",
-          lineHeight: 1.6,
-          color: "oklch(70% 0.02 90)",
-          marginTop: 10,
-        }}
-      >
-        Timba Flow brings Cuba&apos;s finest salsa and timba artists to the sands of
-        Playa del Carmen — dance workshops, live shows and beachfront parties, four
-        days straight.
+        {t("body")}
       </p>
     </section>
   );

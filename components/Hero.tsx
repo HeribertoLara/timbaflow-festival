@@ -1,3 +1,4 @@
+import { getTranslations } from "next-intl/server";
 import { TICKET_URL } from "@/lib/data";
 
 const TITLE_TOP = "TIMBA FLOW".split("");
@@ -49,7 +50,9 @@ function TitlePath({
   );
 }
 
-export default function Hero() {
+export default async function Hero() {
+  const t = await getTranslations("hero");
+
   return (
     <section
       style={{
@@ -85,7 +88,7 @@ export default function Hero() {
           inset: 0,
           zIndex: 1,
           background:
-            "linear-gradient(180deg, oklch(20% 0.08 240 / 0.35) 0%, oklch(15% 0.05 250 / 0.25) 40%, oklch(15% 0.03 250 / 0.55) 70%, oklch(15% 0.03 250 / 0.95) 100%)",
+            "linear-gradient(180deg, oklch(20% 0.08 240 / 0.35) 0%, oklch(15% 0.05 250 / 0.25) 40%, oklch(15% 0.03 250 / 0.55) 70%, oklch(50% 0.01 95 / 0.3) 100%)",
         }}
       />
       <div
@@ -194,11 +197,7 @@ export default function Hero() {
           animation: "tf-in 1s cubic-bezier(0.16,1,0.3,1) 0.3s both",
         }}
       >
-        ¡La isla llega a Playa! Cuatro días de timba, son y salsa cubana frente al mar.
-        <br />
-        <span style={{ opacity: 0.75, fontSize: "0.85em" }}>
-          Four days of Cuban timba, son &amp; salsa, right on the beach.
-        </span>
+        {t("subtitle")}
       </p>
 
       <div
@@ -223,7 +222,7 @@ export default function Hero() {
             fontSize: 14,
           }}
         >
-          4 – 7 DIC 2026
+          {t("dates")}
         </div>
         <div
           style={{
@@ -233,7 +232,7 @@ export default function Hero() {
             fontSize: 14,
           }}
         >
-          HOTEL SEDE THE PALM · PLAYA DEL CARMEN
+          {t("venue")}
         </div>
       </div>
 
@@ -241,6 +240,7 @@ export default function Hero() {
         href={TICKET_URL}
         target="_blank"
         rel="noopener"
+        className="tf-btn tf-btn-fill-aqua"
         style={{
           position: "relative",
           zIndex: 2,
@@ -256,7 +256,7 @@ export default function Hero() {
           animation: "tf-in 1s cubic-bezier(0.16,1,0.3,1) 0.6s both",
         }}
       >
-        COMPRAR BOLETOS / GET TICKETS
+        {t("cta")}
       </a>
 
       <div

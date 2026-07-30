@@ -1,10 +1,12 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import { useEffect, useRef } from "react";
 import { ARTISTS } from "@/lib/data";
 import { useReveal } from "./useReveal";
 
 export default function Lineup() {
+  const t = useTranslations("lineup");
   const { ref: sectionRef, revealed } = useReveal<HTMLElement>();
   const carouselRef = useRef<HTMLDivElement | null>(null);
 
@@ -78,7 +80,7 @@ export default function Lineup() {
     <section
       id="lineup"
       ref={sectionRef}
-      style={{ padding: "60px 0 140px", background: "oklch(15% 0.03 250)", overflow: "hidden" }}
+      style={{ padding: "60px 0 140px", background: "oklch(85% 0.06 200)", overflow: "hidden" }}
     >
       <div style={{ textAlign: "center", marginBottom: 64, padding: "0 24px" }}>
         <div
@@ -91,7 +93,7 @@ export default function Lineup() {
             marginBottom: 16,
           }}
         >
-          Lineup 2026
+          {t("eyebrow")}
         </div>
         <h2
           style={{
@@ -100,11 +102,12 @@ export default function Lineup() {
             fontSize: "clamp(38px,6vw,72px)",
             letterSpacing: 1,
             margin: 0,
+            color: "oklch(20% 0.06 250)",
           }}
         >
-          ARTISTAS CONFIRMADOS
+          {t("heading")}
         </h2>
-        <div style={{ fontSize: 14, opacity: 0.65, marginTop: 10 }}>Confirmed Artists</div>
+        <div style={{ fontSize: 14, opacity: 0.65, marginTop: 10 }}>{t("subtext")}</div>
       </div>
 
       <div style={{ position: "relative", maxWidth: 1400, margin: "0 auto", padding: "0 24px" }}>
@@ -208,8 +211,26 @@ export default function Lineup() {
                       marginTop: 6,
                     }}
                   >
-                    {artist.role}
+                    {t(artist.isGroup ? "roleGroup" : "roleSolo")}
                   </div>
+                  {artist.instagram && (
+                    <a
+                      href={`https://instagram.com/${artist.instagram}`}
+                      target="_blank"
+                      rel="noopener"
+                      onClick={(e) => e.stopPropagation()}
+                      style={{
+                        display: "inline-block",
+                        marginTop: 8,
+                        fontSize: 12,
+                        fontWeight: 600,
+                        color: "oklch(92% 0.01 90 / 0.85)",
+                        textDecoration: "none",
+                      }}
+                    >
+                      @{artist.instagram}
+                    </a>
+                  )}
                 </div>
               </div>
             );
@@ -218,7 +239,7 @@ export default function Lineup() {
 
         <button
           onClick={scrollPrev}
-          aria-label="Anterior"
+          aria-label={t("prevAriaLabel")}
           className="tf-carousel-btn"
           style={{
             position: "absolute",
@@ -244,7 +265,7 @@ export default function Lineup() {
         </button>
         <button
           onClick={scrollNext}
-          aria-label="Siguiente"
+          aria-label={t("nextAriaLabel")}
           className="tf-carousel-btn"
           style={{
             position: "absolute",

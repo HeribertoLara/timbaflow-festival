@@ -1,12 +1,15 @@
+import { getTranslations } from "next-intl/server";
 import { TICKET_URL } from "@/lib/data";
 
-export default function Footer() {
+export default async function Footer() {
+  const t = await getTranslations("footer");
+
   return (
     <footer
       style={{
         padding: "56px 24px 100px",
         textAlign: "center",
-        background: "oklch(12% 0.03 250)",
+        background: "oklch(58% 0.1 200)",
         borderTop: "1px solid oklch(98% 0.005 90 / 0.08)",
       }}
     >
@@ -17,17 +20,19 @@ export default function Footer() {
           fontSize: 24,
           letterSpacing: 3,
           marginBottom: 12,
+          color: "oklch(98% 0.005 90)",
         }}
       >
-        TIMBA FLOW · CUBAN FESTIVAL
+        {t("brand")}
       </div>
       <div style={{ fontSize: 14, opacity: 0.7, marginBottom: 20 }}>
-        @timbaflow_festival · Playa del Carmen, México
+        {t("handle")}
       </div>
       <a
         href={TICKET_URL}
         target="_blank"
         rel="noopener"
+        className="tf-btn tf-btn-fill-aqua"
         style={{
           display: "inline-block",
           background: "oklch(52% 0.19 25)",
@@ -40,7 +45,7 @@ export default function Footer() {
           letterSpacing: 0.5,
         }}
       >
-        COMPRA TU BOLETO
+        {t("cta")}
       </a>
     </footer>
   );
