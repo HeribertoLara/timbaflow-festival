@@ -17,8 +17,14 @@ export default function Intro() {
         padding: "140px 24px",
         textAlign: "center",
         background: "oklch(97% 0.015 95)",
+        position: "relative",
+        overflow: "hidden",
       }}
     >
+      <div className="tf-orb tf-orb-1" />
+      <div className="tf-orb tf-orb-2" />
+      <div className="tf-orb tf-orb-3" />
+      <div style={{ position: "relative", zIndex: 1 }}>
       <div
         style={{
           fontSize: 12,
@@ -56,6 +62,7 @@ export default function Intro() {
       >
         {t("body")}
       </p>
+      </div>
     </section>
   );
 }
