@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Arvo, Manrope, Allura } from "next/font/google";
+import { Arvo, Manrope, Yellowtail } from "next/font/google";
 import { NextIntlClientProvider, hasLocale } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
@@ -19,7 +19,7 @@ const manrope = Manrope({
   variable: "--font-body",
 });
 
-const allura = Allura({
+const yellowtail = Yellowtail({
   subsets: ["latin"],
   weight: ["400"],
   variable: "--font-script",
@@ -80,7 +80,7 @@ export default async function LocaleLayout({
   setRequestLocale(locale);
 
   return (
-    <html lang={locale} className={`${arvo.variable} ${manrope.variable} ${allura.variable}`}>
+    <html lang={locale} className={`${arvo.variable} ${manrope.variable} ${yellowtail.variable}`}>
       <body>
         <NextIntlClientProvider>{children}</NextIntlClientProvider>
       </body>
