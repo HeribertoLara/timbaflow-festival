@@ -25,7 +25,6 @@ export default async function Home({
         fontFamily: "var(--font-body)",
         background: "oklch(18% 0.03 250)",
         color: "oklch(98% 0.005 90)",
-        overflowX: "hidden",
         position: "relative",
       }}
     >
