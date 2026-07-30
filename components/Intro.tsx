@@ -11,8 +11,7 @@ export default function Intro() {
     <section
       ref={ref}
       style={{
-        maxWidth: 900,
-        margin: "0 auto",
+        width: "100%",
         padding: "140px 24px",
         textAlign: "center",
         background: "linear-gradient(135deg, oklch(95% 0.02 90), oklch(90% 0.04 200), oklch(88% 0.06 195), oklch(92% 0.03 210), oklch(95% 0.02 90))",
@@ -22,7 +21,7 @@ export default function Intro() {
         overflow: "hidden",
       }}
     >
-      <div style={{ ...revealStyle(revealed), position: "relative", zIndex: 1 }}>
+      <div style={{ ...revealStyle(revealed), position: "relative", zIndex: 1, maxWidth: 900, margin: "0 auto" }}>
       <div
         style={{
           fontSize: 12,
