@@ -72,8 +72,9 @@ export default function Intro() {
       const stackRoot = (node.closest(".tf-stack") as HTMLElement | null) ?? node;
       const rect = stackRoot.getBoundingClientRect();
       const vh = window.innerHeight;
-      const scrolledIntoStack = Math.max(0, -rect.top);
-      const raw = scrolledIntoStack / vh;
+      // 0 as soon as the section's top touches the bottom of the viewport (first visible),
+      // 1 once it has fully entered and become pinned at the top.
+      const raw = (vh - rect.top) / vh;
       setProgress(Math.min(1, Math.max(0, raw)));
     };
     const onScroll = () => {
@@ -99,7 +100,7 @@ export default function Intro() {
   const heading1 = t("heading1");
   const heading2 = t("heading2");
   const totalChars = heading1.length + heading2.length;
-  const textProgress = Math.min(1, progress / 0.5);
+  const textProgress = progress;
   const bandWidth = 2 / totalChars;
 
   return (
