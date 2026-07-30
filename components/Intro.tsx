@@ -4,8 +4,8 @@ import { useEffect, useRef, useState } from "react";
 import { useTranslations } from "next-intl";
 import { useReveal, revealStyle } from "./useReveal";
 
-const TITLE_START = { l: 52, c: 0.19, h: 25 }; // coral
-const TITLE_END = { l: 38, c: 0.14, h: 235 }; // azul
+const TITLE_START = { l: 52, c: 0.19, h: 25 }; // rojo/coral
+const TITLE_END = { l: 24, c: 0.08, h: 250 }; // azul oscuro
 
 function lerp(a: number, b: number, t: number) {
   return a + (b - a) * t;
@@ -16,6 +16,44 @@ function titleColor(progress: number) {
   const c = lerp(TITLE_START.c, TITLE_END.c, progress);
   const h = lerp(TITLE_START.h, TITLE_END.h, progress);
   return `oklch(${l}% ${c} ${h})`;
+}
+
+function renderScrollText(
+  text: string,
+  startIndex: number,
+  totalChars: number,
+  textProgress: number,
+  bandWidth: number
+) {
+  const words = text.split(/(\s+)/);
+  let idx = startIndex;
+
+  return words.map((word, wi) => {
+    if (word === "") return null;
+    if (/^\s+$/.test(word)) {
+      idx += word.length;
+      return word;
+    }
+    const letters = word.split("").map((ch, ci) => {
+      const charIndex = idx + ci;
+      const threshold = charIndex / totalChars;
+      const charProgress = Math.min(1, Math.max(0, (textProgress - threshold) / bandWidth));
+      return (
+        <span
+          key={ci}
+          style={{ color: titleColor(charProgress), transition: "color 0.05s linear" }}
+        >
+          {ch}
+        </span>
+      );
+    });
+    idx += word.length;
+    return (
+      <span key={wi} style={{ whiteSpace: "nowrap", display: "inline-block" }}>
+        {letters}
+      </span>
+    );
+  });
 }
 
 export default function Intro() {
@@ -56,6 +94,12 @@ export default function Intro() {
     scrollRef.current = node;
   };
 
+  const heading1 = t("heading1");
+  const heading2 = t("heading2");
+  const totalChars = heading1.length + heading2.length;
+  const textProgress = Math.min(1, progress / 0.5);
+  const bandWidth = 2 / totalChars;
+
   return (
     <section
       ref={setRefs}
@@ -91,13 +135,11 @@ export default function Intro() {
           lineHeight: 1.05,
           letterSpacing: 1,
           margin: "0 0 24px",
-          color: titleColor(progress),
-          transition: "color 0.1s linear",
         }}
       >
-        {t("heading1")}
+        {renderScrollText(heading1, 0, totalChars, textProgress, bandWidth)}
         <br />
-        {t("heading2")}
+        {renderScrollText(heading2, heading1.length, totalChars, textProgress, bandWidth)}
       </h2>
       <p
         style={{
