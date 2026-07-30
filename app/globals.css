@@ -6,13 +6,15 @@
   box-sizing: border-box;
 }
 
-html,
+html {
+  overflow-x: hidden;
+}
+
 body {
   margin: 0;
   padding: 0;
   background: oklch(97% 0.015 95);
   color: oklch(20% 0.06 250);
-  overflow-x: hidden;
 }
 
 @keyframes tf-bob {
