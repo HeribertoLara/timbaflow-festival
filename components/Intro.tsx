@@ -69,9 +69,11 @@ export default function Intro() {
     let ticking = false;
     const update = () => {
       ticking = false;
-      const rect = node.getBoundingClientRect();
+      const stackRoot = (node.closest(".tf-stack") as HTMLElement | null) ?? node;
+      const rect = stackRoot.getBoundingClientRect();
       const vh = window.innerHeight;
-      const raw = (vh - rect.top) / (vh + rect.height);
+      const scrolledIntoStack = Math.max(0, -rect.top);
+      const raw = scrolledIntoStack / vh;
       setProgress(Math.min(1, Math.max(0, raw)));
     };
     const onScroll = () => {
@@ -105,7 +107,12 @@ export default function Intro() {
       ref={setRefs}
       style={{
         width: "100%",
-        padding: "140px 24px",
+        height: "100%",
+        display: "flex",
+        flexDirection: "column",
+        alignItems: "center",
+        justifyContent: "center",
+        padding: "24px",
         textAlign: "center",
         background: "linear-gradient(135deg, oklch(95% 0.02 90), oklch(90% 0.04 200), oklch(88% 0.06 195), oklch(92% 0.03 210), oklch(95% 0.02 90))",
         backgroundSize: "200% 200%",

@@ -80,9 +80,18 @@ export default function Lineup() {
     <section
       id="lineup"
       ref={sectionRef}
-      style={{ padding: "60px 0 140px", background: "oklch(85% 0.06 200)", overflow: "hidden" }}
+      style={{
+        width: "100%",
+        height: "100%",
+        display: "flex",
+        flexDirection: "column",
+        justifyContent: "center",
+        padding: "32px 0",
+        background: "oklch(85% 0.06 200)",
+        overflow: "hidden",
+      }}
     >
-      <div style={{ textAlign: "center", marginBottom: 64, padding: "0 24px" }}>
+      <div style={{ textAlign: "center", marginBottom: 36, padding: "0 24px" }}>
         <div
           style={{
             fontSize: 12,
