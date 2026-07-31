@@ -1,0 +1,14 @@
+node_modules
+.next
+out
+next-env.d.ts
+.DS_Store
+*.log
+legacy-dc-export
+tsconfig.tsbuildinfo
+.git
+.gitignore
+Dockerfile
+.dockerignore
+docker-compose.yml
+README.md
