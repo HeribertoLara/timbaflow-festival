@@ -16,7 +16,9 @@ export default function Lineup() {
   const target = useRef({ x: 0, y: 0 });
   const current = useRef({ x: 0, y: 0 });
   const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
-  const [openIndex, setOpenIndex] = useState<number | null>(null);
+  const stackOuterRef = useRef<HTMLDivElement | null>(null);
+  const cardRefs = useRef<(HTMLDivElement | null)[]>([]);
+  const counterRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
     let frame: number;
@@ -32,6 +34,50 @@ export default function Lineup() {
     return () => cancelAnimationFrame(frame);
   }, []);
 
+  useEffect(() => {
+    const n = ARTISTS.length;
+    let ticking = false;
+    const update = () => {
+      ticking = false;
+      const outer = stackOuterRef.current;
+      if (!outer) return;
+      const rect = outer.getBoundingClientRect();
+      const vh = window.innerHeight;
+      const scrollable = rect.height - vh;
+      const progress = scrollable > 0 ? Math.min(1, Math.max(0, -rect.top / scrollable)) : 0;
+
+      cardRefs.current.forEach((card, i) => {
+        if (!card) return;
+        const p = Math.min(1, Math.max(0, progress * n - i));
+        const restX = Math.min(i, 3) * 4;
+        const restY = Math.min(i, 3) * 4;
+        const restRotate = (i % 2 === 0 ? 1 : -1) * (2 + (i % 3));
+        const rotate = restRotate + p * (i % 2 === 0 ? -16 : 16);
+        const scale = 1 - p * 0.06;
+        card.style.transform = `translate(${restX}px, calc(${restY}px + ${p * -130}%)) rotate(${rotate}deg) scale(${scale})`;
+        card.style.opacity = String(Math.max(0, 1 - p * 1.15));
+        card.style.zIndex = String(n - i);
+      });
+
+      const activeIdx = Math.min(n - 1, Math.floor(progress * n));
+      if (counterRef.current) {
+        counterRef.current.textContent = `${String(activeIdx + 1).padStart(2, "0")} / ${String(n).padStart(2, "0")}`;
+      }
+    };
+    const onScroll = () => {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(update);
+    };
+    update();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+    };
+  }, []);
+
   const onListMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
     const rect = listRef.current?.getBoundingClientRect();
     if (!rect) return;
@@ -45,15 +91,14 @@ export default function Lineup() {
     <section
       id="lineup"
       ref={sectionRef}
+      className="tf-panel-fill"
       style={{
         width: "100%",
-        height: "100%",
         display: "flex",
         flexDirection: "column",
         justifyContent: "center",
         padding: "20px 0",
         background: "oklch(85% 0.06 200)",
-        overflow: "hidden",
       }}
     >
       <div style={{ textAlign: "center", marginBottom: 16, padding: "0 24px" }}>
@@ -215,144 +260,141 @@ export default function Lineup() {
         </div>
       </div>
 
-      {/* Mobile: tap-to-reveal accordion list, square corners */}
+      {/* Mobile: scroll-driven photo stack — each card flips away upward to reveal the next */}
       <div
         className="tf-lineup-mobile"
-        style={{
-          maxWidth: 560,
-          width: "100%",
-          margin: "0 auto",
-          padding: "0 20px",
-          maxHeight: "58vh",
-          overflowY: "auto",
-          WebkitOverflowScrolling: "touch",
-        }}
+        ref={stackOuterRef}
+        style={{ position: "relative", height: `${ARTISTS.length * 55}vh` }}
       >
-        {ARTISTS.map((artist, i) => {
-          const open = openIndex === i;
-          return (
-            <div
-              key={artist.name}
-              onClick={() => setOpenIndex(open ? null : i)}
-              style={{
-                borderBottom: "1px solid oklch(20% 0.06 250 / 0.18)",
-                padding: "11px 2px",
-              }}
-            >
+        <div
+          style={{
+            position: "sticky",
+            top: 0,
+            height: "100vh",
+            overflow: "hidden",
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "center",
+            padding: "0 32px",
+          }}
+        >
+          <div style={{ position: "relative", width: "100%", maxWidth: 340, aspectRatio: "4/5" }}>
+            {ARTISTS.map((artist, i) => (
               <div
+                key={artist.name}
+                ref={(el) => {
+                  cardRefs.current[i] = el;
+                }}
                 style={{
-                  display: "flex",
-                  alignItems: "center",
-                  justifyContent: "space-between",
-                  gap: 12,
+                  position: "absolute",
+                  inset: 0,
+                  borderRadius: 6,
+                  overflow: "hidden",
+                  background: "oklch(25% 0.03 250)",
+                  boxShadow: "0 16px 40px oklch(0% 0 0 / 0.35)",
+                  willChange: "transform, opacity",
                 }}
               >
-                <div style={{ display: "flex", alignItems: "baseline", gap: 12, minWidth: 0 }}>
-                  <span style={{ fontSize: 11, fontWeight: 700, color: NAVY, opacity: 0.5 }}>
-                    {String(i + 1).padStart(2, "0")}
-                  </span>
-                  <span
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={artist.img}
+                  alt={artist.name}
+                  style={{
+                    width: "100%",
+                    height: "100%",
+                    objectFit: "cover",
+                    objectPosition: artist.pos,
+                    filter: "saturate(1.1)",
+                  }}
+                />
+                <div
+                  style={{
+                    position: "absolute",
+                    inset: 0,
+                    background: "linear-gradient(180deg,transparent 40%, oklch(15% 0.05 250 / 0.94) 100%)",
+                  }}
+                />
+                <div
+                  style={{
+                    position: "absolute",
+                    top: 14,
+                    left: 14,
+                    padding: "4px 10px",
+                    borderRadius: 4,
+                    fontSize: 11,
+                    fontWeight: 800,
+                    letterSpacing: 1,
+                    backdropFilter: "blur(4px)",
+                    background: "oklch(15% 0.05 250 / 0.35)",
+                    color: "oklch(98% 0.005 90)",
+                  }}
+                >
+                  {String(i + 1).padStart(2, "0")}
+                </div>
+                <div style={{ position: "absolute", left: 18, right: 18, bottom: 16 }}>
+                  <div
                     style={{
                       fontFamily: "var(--font-title)",
                       fontWeight: 700,
-                      fontSize: "clamp(17px,4.6vw,22px)",
-                      color: open ? CORAL : NAVY,
-                      transition: "color 0.3s ease",
-                      whiteSpace: "nowrap",
-                      overflow: "hidden",
-                      textOverflow: "ellipsis",
+                      fontSize: "clamp(22px,6vw,30px)",
+                      letterSpacing: 0.5,
+                      lineHeight: 1.1,
+                      color: "oklch(98% 0.005 90)",
                     }}
                   >
                     {artist.name}
-                  </span>
-                </div>
-                <span
-                  aria-hidden
-                  style={{
-                    fontSize: 18,
-                    fontWeight: 300,
-                    color: NAVY,
-                    flexShrink: 0,
-                    transform: `rotate(${open ? 45 : 0}deg)`,
-                    transition: "transform 0.3s ease",
-                  }}
-                >
-                  +
-                </span>
-              </div>
-              <div
-                style={{
-                  maxHeight: open ? 190 : 0,
-                  opacity: open ? 1 : 0,
-                  overflow: "hidden",
-                  transition: "max-height 0.4s cubic-bezier(0.16,1,0.3,1), opacity 0.3s ease",
-                }}
-              >
-                <div
-                  style={{
-                    position: "relative",
-                    marginTop: 12,
-                    marginBottom: 6,
-                    borderRadius: 6,
-                    overflow: "hidden",
-                    aspectRatio: "16/9",
-                  }}
-                >
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
-                    src={artist.img}
-                    alt={artist.name}
-                    style={{
-                      width: "100%",
-                      height: "100%",
-                      objectFit: "cover",
-                      objectPosition: artist.pos,
-                      filter: "saturate(1.1)",
-                    }}
-                  />
+                  </div>
                   <div
                     style={{
-                      position: "absolute",
-                      inset: 0,
-                      background: "linear-gradient(180deg,transparent 50%, oklch(15% 0.05 250 / 0.9) 100%)",
+                      fontSize: 11,
+                      letterSpacing: 1.5,
+                      textTransform: "uppercase",
+                      color: CORAL,
+                      fontWeight: 700,
+                      marginTop: 6,
                     }}
-                  />
-                  <div style={{ position: "absolute", left: 14, right: 14, bottom: 10 }}>
-                    <div
+                  >
+                    {t(artist.isGroup ? "roleGroup" : "roleSolo")}
+                  </div>
+                  {artist.instagram && (
+                    <a
+                      href={`https://instagram.com/${artist.instagram}`}
+                      target="_blank"
+                      rel="noopener"
                       style={{
-                        fontSize: 9,
-                        letterSpacing: 1.5,
-                        textTransform: "uppercase",
-                        color: CORAL,
-                        fontWeight: 700,
+                        display: "inline-block",
+                        marginTop: 6,
+                        fontSize: 13,
+                        fontWeight: 600,
+                        color: "oklch(92% 0.01 90 / 0.85)",
+                        textDecoration: "none",
                       }}
                     >
-                      {t(artist.isGroup ? "roleGroup" : "roleSolo")}
-                    </div>
-                    {artist.instagram && (
-                      <a
-                        href={`https://instagram.com/${artist.instagram}`}
-                        target="_blank"
-                        rel="noopener"
-                        onClick={(e) => e.stopPropagation()}
-                        style={{
-                          display: "inline-block",
-                          marginTop: 2,
-                          fontSize: 11,
-                          fontWeight: 600,
-                          color: "oklch(92% 0.01 90 / 0.85)",
-                          textDecoration: "none",
-                        }}
-                      >
-                        @{artist.instagram}
-                      </a>
-                    )}
-                  </div>
+                      @{artist.instagram}
+                    </a>
+                  )}
                 </div>
               </div>
-            </div>
-          );
-        })}
+            ))}
+          </div>
+
+          <div
+            ref={counterRef}
+            style={{
+              position: "absolute",
+              bottom: 24,
+              left: "50%",
+              transform: "translateX(-50%)",
+              fontSize: 12,
+              fontWeight: 700,
+              letterSpacing: 1,
+              color: NAVY,
+              opacity: 0.6,
+            }}
+          >
+            01 / {String(ARTISTS.length).padStart(2, "0")}
+          </div>
+        </div>
       </div>
     </section>
   );

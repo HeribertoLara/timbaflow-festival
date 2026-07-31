@@ -214,12 +214,30 @@ body {
   display: none;
 }
 
+.tf-panel-fill {
+  height: 100%;
+  overflow: hidden;
+}
+
 @media (max-width: 720px) {
   .tf-lineup-desktop {
     display: none;
   }
   .tf-lineup-mobile {
     display: block;
+  }
+
+  /* Mobile scrolls a lot more than desktop: the pinned sticky-stack cover
+     effect (Lineup sliding over Intro) fights that, so on small screens
+     both panels flow normally instead of being pinned to 100vh. */
+  .tf-stack-panel {
+    position: static;
+    height: auto;
+    overflow: visible;
+  }
+  .tf-panel-fill {
+    height: auto;
+    overflow: visible;
   }
 }
 
