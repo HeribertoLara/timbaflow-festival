@@ -106,9 +106,9 @@ export default function Intro() {
   return (
     <section
       ref={setRefs}
+      className="tf-panel-fill"
       style={{
         width: "100%",
-        height: "100%",
         display: "flex",
         flexDirection: "column",
         alignItems: "center",
@@ -119,7 +119,6 @@ export default function Intro() {
         backgroundSize: "200% 200%",
         animation: "tf-flow-bg 8s ease infinite",
         position: "relative",
-        overflow: "hidden",
       }}
     >
       <div style={{ ...revealStyle(revealed), position: "relative", zIndex: 1, maxWidth: 900, margin: "0 auto" }}>
