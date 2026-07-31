@@ -1,0 +1,150 @@
+{
+  "metadata": {
+    "title": "Timba Flow · Cuban Festival",
+    "description": "Four days of Cuban timba, son and salsa on the beach in Playa del Carmen. Dec 4–7, 2026, at host hotel The Palm."
+  },
+  "nav": {
+    "lineup": "Lineup",
+    "schedule": "Schedule",
+    "tickets": "Tickets",
+    "location": "Location",
+    "menuAriaLabel": "Menu",
+    "closeAriaLabel": "Close"
+  },
+  "hero": {
+    "subtitle": "The island comes to Playa! Four days of Cuban timba, son and salsa right on the beach.",
+    "dates": "DEC 4 – 7, 2026",
+    "venue": "HOST HOTEL THE PALM · PLAYA DEL CARMEN",
+    "cta": "GET TICKETS"
+  },
+  "intro": {
+    "eyebrow": "The Cuban Rhythm",
+    "heading1": "FROM HAVANA",
+    "heading2": "TO THE RIVIERA MAYA",
+    "body": "Timba Flow brings together Cuba's finest salsa and timba artists on the sands of Playa del Carmen — dance workshops, live shows and beachfront parties, four days straight."
+  },
+  "lineup": {
+    "eyebrow": "Lineup 2026",
+    "heading": "CONFIRMED ARTISTS",
+    "subtext": "The artists confirmed for this year's festival",
+    "roleSolo": "Confirmed Artist",
+    "roleGroup": "Confirmed Artists",
+    "prevAriaLabel": "Previous",
+    "nextAriaLabel": "Next"
+  },
+  "schedule": {
+    "eyebrow": "Schedule",
+    "heading": "4 DAYS OF CELEBRATION",
+    "subtext": "Here's how the festival unfolds, day by day",
+    "dayLabel": "Day",
+    "tapHint": "Tap for details",
+    "mapButton": "VIEW ON MAP",
+    "footerNote": "Full timetable coming soon",
+    "days": {
+      "04": {
+        "dateLabel": "DEC 4",
+        "title": "Welcome Day",
+        "desc": "Check-in and a welcome social at Hotel Boutique Caché."
+      },
+      "05": {
+        "dateLabel": "DEC 5",
+        "title": "Workshops",
+        "desc": "Timba and son dance workshops at host hotel The Palm."
+      },
+      "06": {
+        "dateLabel": "DEC 6",
+        "title": "Live Shows",
+        "desc": "Live performances at host hotel The Palm."
+      },
+      "07": {
+        "dateLabel": "DEC 7",
+        "title": "Beach Party",
+        "desc": "Closing catamaran party — exact location to be confirmed."
+      }
+    }
+  },
+  "tickets": {
+    "eyebrow": "Tickets",
+    "heading": "CHOOSE YOUR PASS",
+    "subtext": "One pass, priced in stages — the sooner you buy, the less you pay",
+    "buyButton": "BUY NOW",
+    "prevAriaLabel": "Previous",
+    "nextAriaLabel": "Next",
+    "features": [
+      "Live show access",
+      "Private beach access",
+      "Dance workshop access",
+      "Artist meet & greet",
+      "VIP stage-front area",
+      "Host hotel stay",
+      "Transfers included"
+    ],
+    "savingsNote": "Save up to {amount} by grabbing the Founder Pass now",
+    "tiers": {
+      "founder": {
+        "label": "Founder Pass",
+        "note": "Exclusive to the first 40 Full Passes",
+        "validity": "Valid through August 31 or while supplies last"
+      },
+      "presale1": {
+        "label": "Presale One",
+        "validity": "Valid through September 30"
+      },
+      "presale2": {
+        "label": "Presale Two",
+        "validity": "Valid October 1–30"
+      },
+      "presale3": {
+        "label": "Presale Three",
+        "validity": "Valid November 1 – December 4"
+      }
+    }
+  },
+  "location": {
+    "eyebrow": "Location",
+    "heading1": "HOST HOTEL",
+    "heading2": "THE PALM",
+    "body": "Playa del Carmen, Quintana Roo, Mexico — our beachfront host hotel.",
+    "mapLink": "VIEW ON MAP",
+    "mapEmbedTitle": "Map — The Palm at Playa"
+  },
+  "faq": {
+    "eyebrow": "Frequently Asked Questions",
+    "heading": "FAQ",
+    "items": [
+      {
+        "q": "Is this Cuban salsa specifically?",
+        "a": "Yes — Timba Flow is dedicated entirely to Cuban timba and salsa: workshops, live shows and social dancing with artists straight from the island."
+      },
+      {
+        "q": "Do I need a partner for the workshops?",
+        "a": "Not at all — we rotate partners in every class."
+      },
+      {
+        "q": "How do I buy a ticket?",
+        "a": "Use the \"Get Tickets\" button anywhere on the page — it takes you straight to Mercado Pago."
+      },
+      {
+        "q": "How much is the pass and how do prices go up?",
+        "a": "There's one all-access pass, priced in stages. The Founder Pass costs {founderPrice}, exclusive to the first 40 tickets and valid through August 31 or while supplies last. After that, it rises in presale stages: {presale1Price} through September 30, {presale2Price} from October 1–30, and {presale3Price} from November 1 to December 4."
+      },
+      {
+        "q": "Does the host hotel offer stay packages?",
+        "a": "Yes — the pass includes accommodation and transfers at The Palm."
+      },
+      {
+        "q": "What's the refund policy?",
+        "a": "Refund details will be published soon, alongside official pricing."
+      }
+    ]
+  },
+  "footer": {
+    "brand": "TIMBA FLOW · CUBAN FESTIVAL",
+    "handle": "@timbaflow_festival · Playa del Carmen, Mexico",
+    "cta": "GET YOUR TICKET"
+  },
+  "floatingCta": {
+    "line1": "GET YOUR TICKET",
+    "line2": "Tickets available now"
+  }
+}

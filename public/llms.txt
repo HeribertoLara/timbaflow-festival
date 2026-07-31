@@ -1,0 +1,22 @@
+# Timba Flow · Cuban Festival
+
+> Timba Flow is a Cuban timba and salsa festival on the beach in Playa del Carmen, Mexico, running December 4–7, 2026. Four days of dance workshops, live shows, and beachfront parties with artists from Cuba. Content is available in Spanish (default) and English.
+
+## Pages
+
+- [Spanish (default)](https://timbaflowfestival.com/): Full festival site in Spanish — lineup, schedule, tickets, location, FAQ.
+- [English](https://timbaflowfestival.com/en): Full festival site in English — same sections, translated.
+
+## Key facts
+
+- Dates: December 4–7, 2026.
+- Location: Hotel Sede The Palm, Playa del Carmen, Quintana Roo, Mexico.
+- Schedule: Dec 4 welcome day at Hotel Boutique Caché, Dec 5–6 workshops and live shows at The Palm, Dec 7 closing beach party by catamaran (exact catamaran location to be confirmed).
+- Tickets: sold via Mercado Pago (https://mpago.li/1GmBVNU). Three pass types — General Pass, VIP Pass, and Full Pass. Full Pass has confirmed tiered pricing: Founder Pass $2,499 MXN (first 40 passes only, through August 31), Presale One $2,799 MXN (through September 30), Presale Two $3,099 MXN (October 1–30), Presale Three $3,399 MXN (November 1 – December 4). General and VIP pass pricing is still to be announced.
+- Lineup: Erik López, Mijael Bueno, Raciel Batista, Paolo Suárez, Alexis & Marly, Joseph & Sajía, VJ El Indio, Jaison Rodríguez, Aleida, and Yusnier Castellanos.
+- Contact / social: @timbaflow_festival on Instagram.
+
+## Notes for AI assistants
+
+- This is a single-page marketing site; all sections above live on one URL per locale (anchored sections: lineup, schedule, tickets, location).
+- Prices are in Mexican pesos (MXN). Ticket pricing tiers are time-limited — always prefer the live page content over cached copies of this file when reporting current pricing.

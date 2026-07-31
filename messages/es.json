@@ -1,0 +1,150 @@
+{
+  "metadata": {
+    "title": "Timba Flow · Cuban Festival",
+    "description": "Cuatro días de timba, son y salsa cubana frente al mar en Playa del Carmen. 4–7 Dic 2026, Hotel Sede The Palm."
+  },
+  "nav": {
+    "lineup": "Lineup",
+    "schedule": "Horario",
+    "tickets": "Boletos",
+    "location": "Ubicación",
+    "menuAriaLabel": "Menú",
+    "closeAriaLabel": "Cerrar"
+  },
+  "hero": {
+    "subtitle": "¡La isla llega a Playa! Cuatro días de timba, son y salsa cubana frente al mar.",
+    "dates": "4 – 7 DIC 2026",
+    "venue": "HOTEL SEDE THE PALM · PLAYA DEL CARMEN",
+    "cta": "COMPRAR BOLETOS"
+  },
+  "intro": {
+    "eyebrow": "El Ritmo Cubano",
+    "heading1": "DE LA HABANA",
+    "heading2": "A LA RIVIERA MAYA",
+    "body": "Timba Flow reúne a los máximos exponentes de la salsa y timba cubana en la arena de Playa del Carmen — clases de baile, shows en vivo y fiestas frente al mar, cuatro días seguidos."
+  },
+  "lineup": {
+    "eyebrow": "Lineup 2026",
+    "heading": "ARTISTAS CONFIRMADOS",
+    "subtext": "Los artistas confirmados para esta edición",
+    "roleSolo": "Artista Confirmado",
+    "roleGroup": "Artistas Confirmados",
+    "prevAriaLabel": "Anterior",
+    "nextAriaLabel": "Siguiente"
+  },
+  "schedule": {
+    "eyebrow": "Programa",
+    "heading": "4 DÍAS DE FIESTA",
+    "subtext": "Así se vive el festival, día a día",
+    "dayLabel": "Día",
+    "tapHint": "Toca para ver más",
+    "mapButton": "VER EN EL MAPA",
+    "footerNote": "Horario detallado por confirmar",
+    "days": {
+      "04": {
+        "dateLabel": "4 DIC",
+        "title": "Bienvenida",
+        "desc": "Registro, check-in y social de bienvenida en Hotel Boutique Caché."
+      },
+      "05": {
+        "dateLabel": "5 DIC",
+        "title": "Workshops",
+        "desc": "Clases de timba y son en el hotel sede The Palm."
+      },
+      "06": {
+        "dateLabel": "6 DIC",
+        "title": "Shows en Vivo",
+        "desc": "Presentaciones en vivo en el hotel sede The Palm."
+      },
+      "07": {
+        "dateLabel": "7 DIC",
+        "title": "Fiesta Frente al Mar",
+        "desc": "Fiesta de clausura en catamarán. Ubicación exacta por confirmar."
+      }
+    }
+  },
+  "tickets": {
+    "eyebrow": "Boletos",
+    "heading": "ELIGE TU PASE",
+    "subtext": "Un solo pase, el precio sube por etapas — entre más pronto compres, menos pagas",
+    "buyButton": "COMPRAR",
+    "prevAriaLabel": "Anterior",
+    "nextAriaLabel": "Siguiente",
+    "features": [
+      "Acceso a shows en vivo",
+      "Acceso a la playa privada",
+      "Acceso a workshops de baile",
+      "Meet & greet con artistas",
+      "Zona VIP frente al escenario",
+      "Hospedaje en hotel sede",
+      "Traslados incluidos"
+    ],
+    "savingsNote": "Ahorra hasta {amount} comprando el Pase Fundador ahora",
+    "tiers": {
+      "founder": {
+        "label": "Pase Fundador",
+        "note": "Exclusivo para los primeros 40 Full Pass",
+        "validity": "Vigencia hasta el 31 de agosto o al agotar existencias"
+      },
+      "presale1": {
+        "label": "Preventa Uno",
+        "validity": "Vigencia hasta el 30 de septiembre"
+      },
+      "presale2": {
+        "label": "Preventa Dos",
+        "validity": "Vigencia: 1 al 30 de octubre"
+      },
+      "presale3": {
+        "label": "Preventa Tres",
+        "validity": "Vigencia: 1 de noviembre al 4 de diciembre"
+      }
+    }
+  },
+  "location": {
+    "eyebrow": "Ubicación",
+    "heading1": "HOTEL SEDE",
+    "heading2": "THE PALM",
+    "body": "Playa del Carmen, Quintana Roo, México — nuestro hotel sede frente al mar.",
+    "mapLink": "VER EN EL MAPA",
+    "mapEmbedTitle": "Mapa — The Palm at Playa"
+  },
+  "faq": {
+    "eyebrow": "Preguntas Frecuentes",
+    "heading": "FAQ",
+    "items": [
+      {
+        "q": "¿Es exclusivamente salsa cubana?",
+        "a": "Sí. Timba Flow está dedicado a la timba y salsa cubana: clases, shows en vivo y fiesta social con artistas de la isla."
+      },
+      {
+        "q": "¿Necesito pareja para los talleres?",
+        "a": "No es necesario, hacemos rotación de parejas en todas las clases."
+      },
+      {
+        "q": "¿Cómo compro mi boleto?",
+        "a": "Usa el botón \"Compra tu boleto\" en cualquier parte de la página, te lleva directo a Mercado Pago."
+      },
+      {
+        "q": "¿Cuánto cuesta el pase y cómo suben los precios?",
+        "a": "Hay un solo pase, con acceso completo al festival. El precio sube por etapas: el Pase Fundador cuesta {founderPrice}, exclusivo para los primeros 40 boletos y válido hasta el 31 de agosto o agotar existencias. Después sube por preventas: {presale1Price} hasta el 30 de septiembre, {presale2Price} del 1 al 30 de octubre, y {presale3Price} del 1 de noviembre al 4 de diciembre."
+      },
+      {
+        "q": "¿El hotel sede tiene paquetes de hospedaje?",
+        "a": "Sí, el pase incluye hospedaje y traslados en The Palm."
+      },
+      {
+        "q": "¿Hay política de reembolso?",
+        "a": "Los detalles de reembolso se publicarán próximamente junto con los precios oficiales."
+      }
+    ]
+  },
+  "footer": {
+    "brand": "TIMBA FLOW · CUBAN FESTIVAL",
+    "handle": "@timbaflow_festival · Playa del Carmen, México",
+    "cta": "COMPRA TU BOLETO"
+  },
+  "floatingCta": {
+    "line1": "COMPRA TU BOLETO",
+    "line2": "Boletos disponibles ahora"
+  }
+}
