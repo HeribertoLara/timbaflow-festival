@@ -195,6 +195,34 @@ body {
   }
 }
 
+@keyframes tf-photo-reveal {
+  0% {
+    opacity: 0;
+    filter: grayscale(1) blur(6px);
+    transform: scale(1.08);
+    clip-path: inset(0 0 100% 0);
+  }
+  100% {
+    opacity: 1;
+    filter: grayscale(0) blur(0);
+    transform: scale(1);
+    clip-path: inset(0 0 0% 0);
+  }
+}
+
+.tf-lineup-mobile {
+  display: none;
+}
+
+@media (max-width: 720px) {
+  .tf-lineup-desktop {
+    display: none;
+  }
+  .tf-lineup-mobile {
+    display: flex;
+  }
+}
+
 .tf-artist-card {
   transition:
     transform 0.5s cubic-bezier(0.16, 1, 0.3, 1),
