@@ -16,6 +16,7 @@ export default function Lineup() {
   const target = useRef({ x: 0, y: 0 });
   const current = useRef({ x: 0, y: 0 });
   const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
+  const [openIndex, setOpenIndex] = useState<number | null>(null);
 
   useEffect(() => {
     let frame: number;
@@ -214,77 +215,144 @@ export default function Lineup() {
         </div>
       </div>
 
-      {/* Mobile: horizontal scroll strip, square corners */}
+      {/* Mobile: tap-to-reveal accordion list, square corners */}
       <div
         className="tf-lineup-mobile"
         style={{
-          gap: 16,
-          overflowX: "auto",
-          padding: "8px 24px 8px",
-          scrollSnapType: "x proximity",
+          maxWidth: 560,
+          width: "100%",
+          margin: "0 auto",
+          padding: "0 20px",
+          maxHeight: "58vh",
+          overflowY: "auto",
+          WebkitOverflowScrolling: "touch",
         }}
       >
-        {ARTISTS.map((artist, i) => (
-          <div
-            key={artist.name}
-            style={{
-              flex: "0 0 auto",
-              width: "min(60vw,220px)",
-              scrollSnapAlign: "center",
-              position: "relative",
-              borderRadius: 6,
-              overflow: "hidden",
-              aspectRatio: "3/4",
-              background: "oklch(25% 0.03 250)",
-            }}
-          >
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src={artist.img}
-              alt={artist.name}
-              style={{
-                width: "100%",
-                height: "100%",
-                objectFit: "cover",
-                objectPosition: artist.pos,
-                filter: "saturate(1.1)",
-              }}
-            />
+        {ARTISTS.map((artist, i) => {
+          const open = openIndex === i;
+          return (
             <div
+              key={artist.name}
+              onClick={() => setOpenIndex(open ? null : i)}
               style={{
-                position: "absolute",
-                inset: 0,
-                background: "linear-gradient(180deg,transparent 40%, oklch(15% 0.05 250 / 0.94) 100%)",
+                borderBottom: "1px solid oklch(20% 0.06 250 / 0.18)",
+                padding: "11px 2px",
               }}
-            />
-            <div style={{ position: "absolute", left: 16, right: 16, bottom: 16 }}>
+            >
               <div
                 style={{
-                  fontFamily: "var(--font-title)",
-                  fontWeight: 700,
-                  fontSize: 18,
-                  letterSpacing: 0.5,
-                  lineHeight: 1.1,
-                  color: "oklch(98% 0.005 90)",
+                  display: "flex",
+                  alignItems: "center",
+                  justifyContent: "space-between",
+                  gap: 12,
                 }}
               >
-                {artist.name}
+                <div style={{ display: "flex", alignItems: "baseline", gap: 12, minWidth: 0 }}>
+                  <span style={{ fontSize: 11, fontWeight: 700, color: NAVY, opacity: 0.5 }}>
+                    {String(i + 1).padStart(2, "0")}
+                  </span>
+                  <span
+                    style={{
+                      fontFamily: "var(--font-title)",
+                      fontWeight: 700,
+                      fontSize: "clamp(17px,4.6vw,22px)",
+                      color: open ? CORAL : NAVY,
+                      transition: "color 0.3s ease",
+                      whiteSpace: "nowrap",
+                      overflow: "hidden",
+                      textOverflow: "ellipsis",
+                    }}
+                  >
+                    {artist.name}
+                  </span>
+                </div>
+                <span
+                  aria-hidden
+                  style={{
+                    fontSize: 18,
+                    fontWeight: 300,
+                    color: NAVY,
+                    flexShrink: 0,
+                    transform: `rotate(${open ? 45 : 0}deg)`,
+                    transition: "transform 0.3s ease",
+                  }}
+                >
+                  +
+                </span>
               </div>
               <div
                 style={{
-                  fontSize: 9,
-                  letterSpacing: 1.5,
-                  textTransform: "uppercase",
-                  color: CORAL,
-                  fontWeight: 700,
-                  marginTop: 4,
+                  maxHeight: open ? 190 : 0,
+                  opacity: open ? 1 : 0,
+                  overflow: "hidden",
+                  transition: "max-height 0.4s cubic-bezier(0.16,1,0.3,1), opacity 0.3s ease",
                 }}
               >
-                {t(artist.isGroup ? "roleGroup" : "roleSolo")}
+                <div
+                  style={{
+                    position: "relative",
+                    marginTop: 12,
+                    marginBottom: 6,
+                    borderRadius: 6,
+                    overflow: "hidden",
+                    aspectRatio: "16/9",
+                  }}
+                >
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={artist.img}
+                    alt={artist.name}
+                    style={{
+                      width: "100%",
+                      height: "100%",
+                      objectFit: "cover",
+                      objectPosition: artist.pos,
+                      filter: "saturate(1.1)",
+                    }}
+                  />
+                  <div
+                    style={{
+                      position: "absolute",
+                      inset: 0,
+                      background: "linear-gradient(180deg,transparent 50%, oklch(15% 0.05 250 / 0.9) 100%)",
+                    }}
+                  />
+                  <div style={{ position: "absolute", left: 14, right: 14, bottom: 10 }}>
+                    <div
+                      style={{
+                        fontSize: 9,
+                        letterSpacing: 1.5,
+                        textTransform: "uppercase",
+                        color: CORAL,
+                        fontWeight: 700,
+                      }}
+                    >
+                      {t(artist.isGroup ? "roleGroup" : "roleSolo")}
+                    </div>
+                    {artist.instagram && (
+                      <a
+                        href={`https://instagram.com/${artist.instagram}`}
+                        target="_blank"
+                        rel="noopener"
+                        onClick={(e) => e.stopPropagation()}
+                        style={{
+                          display: "inline-block",
+                          marginTop: 2,
+                          fontSize: 11,
+                          fontWeight: 600,
+                          color: "oklch(92% 0.01 90 / 0.85)",
+                          textDecoration: "none",
+                        }}
+                      >
+                        @{artist.instagram}
+                      </a>
+                    )}
+                  </div>
+                </div>
               </div>
             </div>
-          </div>
-        ))}
+          );
+        })}
       </div>
     </section>
   );

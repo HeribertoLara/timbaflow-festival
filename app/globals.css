@@ -219,7 +219,7 @@ body {
     display: none;
   }
   .tf-lineup-mobile {
-    display: flex;
+    display: block;
   }
 }
 
