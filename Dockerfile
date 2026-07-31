@@ -11,7 +11,7 @@ FROM node:20-alpine AS builder
 WORKDIR /app
 COPY --from=deps /app/node_modules ./node_modules
 COPY . .
-RUN npm run build
+RUN npm run build && rm -rf .next/cache
 
 # ---- runner: production image, runtime deps only ----
 FROM node:20-alpine AS runner
