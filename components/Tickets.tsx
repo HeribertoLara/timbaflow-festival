@@ -5,6 +5,7 @@ import { useTranslations } from "next-intl";
 import { FULL_PASS_TIERS, TICKET_URL, TICKETS_BG_IMG } from "@/lib/data";
 import { formatMxn } from "@/lib/format";
 import { useReveal, revealStyle } from "./useReveal";
+import reveal from "./reveal.module.css";
 
 const CAROUSEL_ORDER = ["presale1", "founder", "presale2", "presale3"] as const;
 
@@ -69,6 +70,7 @@ export default function Tickets() {
     <section
       id="boletos"
       ref={ref}
+      className={reveal.reveal}
       style={{
         ...revealStyle(revealed),
         position: "relative",

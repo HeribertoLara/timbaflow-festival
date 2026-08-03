@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { useTranslations } from "next-intl";
 import { useReveal, revealStyle } from "./useReveal";
+import reveal from "./reveal.module.css";
 
 const TITLE_START = { l: 52, c: 0.19, h: 25 }; // rojo/coral
 const TITLE_END = { l: 24, c: 0.08, h: 250 }; // azul oscuro
@@ -121,7 +122,10 @@ export default function Intro() {
         position: "relative",
       }}
     >
-      <div style={{ ...revealStyle(revealed), position: "relative", zIndex: 1, maxWidth: 900, margin: "0 auto" }}>
+      <div
+        className={reveal.reveal}
+        style={{ ...revealStyle(revealed), position: "relative", zIndex: 1, maxWidth: 900, margin: "0 auto" }}
+      >
       <div
         style={{
           fontSize: 12,

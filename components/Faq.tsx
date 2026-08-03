@@ -5,6 +5,7 @@ import { useTranslations } from "next-intl";
 import { FULL_PASS_TIERS } from "@/lib/data";
 import { formatMxn, interpolate } from "@/lib/format";
 import { useReveal, revealStyle } from "./useReveal";
+import reveal from "./reveal.module.css";
 
 type FaqEntry = { q: string; a: string };
 
@@ -24,6 +25,7 @@ export default function Faq() {
   return (
     <section
       ref={ref}
+      className={reveal.reveal}
       style={{
         ...revealStyle(revealed),
         padding: "120px 24px 160px",

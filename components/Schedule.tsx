@@ -4,6 +4,7 @@ import { useState } from "react";
 import { useTranslations } from "next-intl";
 import { SCHEDULE_DAYS } from "@/lib/data";
 import { useReveal, revealStyle } from "./useReveal";
+import reveal from "./reveal.module.css";
 
 export default function Schedule() {
   const t = useTranslations("schedule");
@@ -14,6 +15,7 @@ export default function Schedule() {
     <section
       id="horario"
       ref={ref}
+      className={reveal.reveal}
       style={{
         ...revealStyle(revealed),
         padding: "120px 24px",

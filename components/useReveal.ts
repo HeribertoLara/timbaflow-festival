@@ -31,8 +31,8 @@ export function useReveal<T extends HTMLElement>() {
 
 export function revealStyle(revealed: boolean, delay = 0): React.CSSProperties {
   return {
-    opacity: revealed ? 1 : 0,
-    transform: `translateY(${revealed ? 0 : 36}px)`,
-    transition: `opacity 0.8s ease ${delay}s, transform 0.8s cubic-bezier(0.16,1,0.3,1) ${delay}s`,
-  };
+    "--reveal-opacity": revealed ? 1 : 0,
+    "--reveal-y": revealed ? "0px" : "36px",
+    "--reveal-delay": `${delay}s`,
+  } as React.CSSProperties;
 }

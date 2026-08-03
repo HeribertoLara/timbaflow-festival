@@ -1,0 +1,62 @@
+.section {
+  padding: 120px 24px;
+  background: oklch(72% 0.08 200);
+}
+
+.grid {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 48px;
+  align-items: center;
+}
+
+.eyebrow {
+  font-size: 12px;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  font-weight: 700;
+  color: oklch(75% 0.17 25);
+  margin-bottom: 16px;
+}
+
+.heading {
+  font-family: var(--font-title);
+  font-weight: 700;
+  font-size: clamp(34px, 5vw, 56px);
+  letter-spacing: 1px;
+  margin: 0 0 20px;
+  line-height: 1.05;
+  color: oklch(20% 0.06 250);
+}
+
+.body {
+  font-size: 16px;
+  line-height: 1.7;
+  color: oklch(20% 0.06 250);
+  margin-bottom: 24px;
+}
+
+.mapLink {
+  display: inline-block;
+  border: 1.5px solid oklch(98% 0.005 90 / 0.4);
+  color: oklch(98% 0.005 90);
+  text-decoration: none;
+  padding: 14px 30px;
+  border-radius: 100px;
+  font-weight: 700;
+  font-size: 14px;
+  letter-spacing: 0.5px;
+}
+
+.mapFrameWrap {
+  aspect-ratio: 4/3;
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.mapFrame {
+  border: 0;
+  display: block;
+}
