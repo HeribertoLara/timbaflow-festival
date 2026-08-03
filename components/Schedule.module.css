@@ -1,0 +1,169 @@
+.section {
+  padding: 120px 24px;
+  background: linear-gradient(180deg, oklch(80% 0.06 200), oklch(72% 0.08 200));
+}
+
+.headerBlock {
+  text-align: center;
+  margin-bottom: 56px;
+}
+
+.eyebrow {
+  font-size: 12px;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  font-weight: 700;
+  color: oklch(70% 0.13 220);
+  margin-bottom: 16px;
+}
+
+.heading {
+  font-family: var(--font-title);
+  font-weight: 700;
+  font-size: clamp(36px, 6vw, 64px);
+  letter-spacing: 1px;
+  margin: 0;
+  color: oklch(20% 0.06 250);
+}
+
+.subtext {
+  font-size: 14px;
+  opacity: 0.65;
+  margin-top: 10px;
+}
+
+.grid {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 28px;
+}
+
+.dayCard {
+  position: relative;
+  border-radius: 22px;
+  overflow: hidden;
+  aspect-ratio: 3/4;
+  cursor: pointer;
+  background: oklch(25% 0.03 250);
+  box-shadow: 0 10px 30px oklch(0% 0 0 / 0.25);
+}
+
+.dayCardOpen {
+  aspect-ratio: 3/4.4;
+}
+
+.cardImg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: saturate(1.1);
+  transform: scale(1);
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.dayCardOpen .cardImg {
+  transform: scale(1.08);
+}
+
+.cardOverlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 40%, oklch(15% 0.05 250 / 0.94) 100%);
+  transition: background 0.5s ease;
+}
+
+.dayCardOpen .cardOverlay {
+  background: linear-gradient(180deg, oklch(15% 0.05 250 / 0.35) 0%, oklch(15% 0.05 250 / 0.97) 55%);
+}
+
+.dateBadge {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  padding: 6px 14px;
+  border-radius: 100px;
+  border: 1.5px solid oklch(98% 0.005 90 / 0.5);
+  backdrop-filter: blur(4px);
+  background: oklch(15% 0.05 250 / 0.3);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+.textBlock {
+  position: absolute;
+  left: 20px;
+  right: 20px;
+  bottom: 20px;
+}
+
+.dayLabel {
+  font-size: 10px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: oklch(75% 0.17 25);
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+
+.dayTitle {
+  font-family: var(--font-title);
+  font-weight: 700;
+  font-size: 22px;
+  letter-spacing: 0.5px;
+  line-height: 1.15;
+}
+
+.descWrap {
+  max-height: 0;
+  opacity: 0;
+  overflow: hidden;
+  transition:
+    max-height 0.5s ease,
+    opacity 0.4s ease;
+}
+
+.dayCardOpen .descWrap {
+  max-height: 220px;
+  opacity: 1;
+}
+
+.desc {
+  font-size: 13.5px;
+  line-height: 1.6;
+  margin-top: 14px;
+  color: oklch(90% 0.01 90);
+}
+
+.mapLink {
+  margin-top: 14px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  color: oklch(98% 0.005 90);
+  text-decoration: none;
+  border: 1.5px solid oklch(98% 0.005 90 / 0.4);
+  border-radius: 100px;
+  padding: 8px 16px;
+}
+
+.tapHint {
+  font-size: 11px;
+  opacity: 0.55;
+  margin-top: 10px;
+  letter-spacing: 0.5px;
+}
+
+.footerNote {
+  text-align: center;
+  margin-top: 28px;
+  font-size: 13px;
+  opacity: 0.6;
+}
