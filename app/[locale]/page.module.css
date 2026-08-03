@@ -1,0 +1,14 @@
+.page {
+  font-family: var(--font-body);
+  background: oklch(18% 0.03 250);
+  color: oklch(98% 0.005 90);
+  position: relative;
+}
+
+.panelIntro {
+  z-index: 1;
+}
+
+.panelLineup {
+  z-index: 2;
+}

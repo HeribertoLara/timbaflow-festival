@@ -10,6 +10,7 @@ import Tickets from "@/components/Tickets";
 import LocationSection from "@/components/LocationSection";
 import Faq from "@/components/Faq";
 import Footer from "@/components/Footer";
+import styles from "./page.module.css";
 
 export default async function Home({
   params,
@@ -20,23 +21,16 @@ export default async function Home({
   setRequestLocale(locale);
 
   return (
-    <div
-      style={{
-        fontFamily: "var(--font-body)",
-        background: "oklch(18% 0.03 250)",
-        color: "oklch(98% 0.005 90)",
-        position: "relative",
-      }}
-    >
+    <div className={styles.page}>
       <EventJsonLd locale={locale} />
       <Nav />
       <FloatingCta />
       <Hero />
       <div className="tf-stack">
-        <div className="tf-stack-panel" style={{ zIndex: 1 }}>
+        <div className={`tf-stack-panel ${styles.panelIntro}`}>
           <Intro />
         </div>
-        <div className="tf-stack-panel" style={{ zIndex: 2 }}>
+        <div className={`tf-stack-panel ${styles.panelLineup}`}>
           <Lineup />
         </div>
       </div>
