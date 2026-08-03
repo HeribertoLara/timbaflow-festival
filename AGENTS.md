@@ -96,6 +96,17 @@ Ese overlay **no cambia** al rediseñar fondos de sección. La foto respira sobr
 - [ ] Headings (tinta navy) son legibles sobre fondos claros/turquesa.
 - [ ] Bordes de cards (crema/blanco sutiles) contrastan bien con fondos turquesa.
 
+## Arquitectura CSS (CSS Modules)
+
+Desde 2026-08-03 los estilos ya no viven inline en los componentes. Cada componente tiene su propio `ComponentName.module.css` junto al `.tsx`, importado como `styles` y aplicado vía `className`.
+
+Reglas:
+- **Keyframes globales**: todos los `@keyframes` (`tf-bob`, `tf-in`, `tf-letter`, `tf-tide`, `tf-ripple`, `tf-pulse`, `tf-flow-bg`, `tf-photo-reveal`) viven en `app/globals.css`, no en los módulos. **Importante**: si un `.module.css` referencia una de estas animaciones hay que envolver el nombre en `global(...)` (ej. `animation: global(tf-in) 1s ease;`) — Next.js hashea los nombres de animación referenciados dentro de un módulo aunque el `@keyframes` no esté definido ahí, y sin `global()` la animación se rompe en silencio (sin error de build ni de consola).
+- **Valores dinámicos continuos** (scroll, posición del cursor, cálculos por índice de loop): se pasan como CSS custom properties vía `style={{ '--variable': valor } as React.CSSProperties}`, nunca como propiedad CSS literal inline. La clase del módulo las consume con `var(--variable, fallback)`.
+- **Variantes discretas/booleanas** (abierto/cerrado, activo/inactivo, founder/no-founder): se resuelven con una clase modificadora compuesta (`className={\`${styles.card} ${open ? styles.cardOpen : ''}\`}`) y selectores compuestos/descendientes en el CSS (`.cardOpen .foo { ... }`), no con custom properties.
+- Las clases globales existentes (`tf-btn`, `tf-panel-fill`, `tf-stack-panel`, `tf-carousel-track`, `tf-day-card`, `tf-lineup-desktop`/`tf-lineup-mobile`) se siguen usando tal cual, concatenadas junto a las clases del módulo (ej. `` `tf-btn ${styles.cta}` ``) — no se usa `composes:`.
+- El helper `revealStyle()` en `useReveal.ts` devuelve solo `--reveal-*` custom properties; la clase compartida `components/reveal.module.css` (`.reveal`) las consume. Reusar ese patrón para cualquier componente nuevo que necesite el fade-in por scroll.
+
 ## Cómo cambiar algo en el futuro
 
 1. **Ajuste de fondo de sección**: Editar el `background` de la sección en su componente `.tsx`. Ajustar hue solo si se necesita (manteniendo la familia), lum/croma para profundidad.
@@ -106,4 +117,4 @@ Ese overlay **no cambia** al rediseñar fondos de sección. La foto respira sobr
 
 ---
 
-**Última actualización**: 2026-07-30 (rediseño "Playa de Día" con continuous gradient + water-fill buttons)
+**Última actualización**: 2026-08-03 (migración de estilos inline a CSS Modules por componente)
