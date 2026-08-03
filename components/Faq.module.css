@@ -1,0 +1,64 @@
+.section {
+  padding: 120px 24px 160px;
+  background: linear-gradient(180deg, oklch(72% 0.08 200), oklch(65% 0.09 200));
+}
+
+.headerBlock {
+  text-align: center;
+  margin-bottom: 48px;
+}
+
+.eyebrow {
+  font-size: 12px;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  font-weight: 700;
+  color: oklch(70% 0.13 220);
+  margin-bottom: 16px;
+}
+
+.heading {
+  font-family: var(--font-title);
+  font-weight: 700;
+  font-size: clamp(34px, 5vw, 56px);
+  letter-spacing: 1px;
+  margin: 0;
+  color: oklch(98% 0.005 90);
+}
+
+.list {
+  max-width: 800px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.item {
+  background: oklch(98% 0.005 90 / 0.05);
+  border: 1px solid oklch(98% 0.005 90 / 0.12);
+  border-radius: 14px;
+  overflow: hidden;
+}
+
+.itemHeader {
+  padding: 20px 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  cursor: pointer;
+  font-weight: 700;
+  font-size: 16px;
+}
+
+.itemToggleGlyph {
+  font-size: 20px;
+  color: oklch(75% 0.17 25);
+}
+
+.itemBody {
+  padding: 0 24px 22px;
+  font-size: 14px;
+  line-height: 1.7;
+  color: oklch(85% 0.02 90);
+}
