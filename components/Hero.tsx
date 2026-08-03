@@ -1,5 +1,6 @@
 import { getTranslations } from "next-intl/server";
 import { TICKET_URL } from "@/lib/data";
+import styles from "./Hero.module.css";
 
 const TITLE_TOP = "TIMBA FLOW".split("");
 const TITLE_BOTTOM = "CUBAN FESTIVAL".split("");
@@ -9,40 +10,27 @@ function TitlePath({
   letters,
   startDelay,
   letterGap,
-  fontSize,
-  letterSpacing,
-  fill,
-  fontFamily = "var(--font-title)",
+  variant,
 }: {
   id: string;
   letters: string[];
   startDelay: number;
   letterGap: number;
-  fontSize: number;
-  letterSpacing: number;
-  fill: string;
-  fontFamily?: string;
+  variant: "top" | "bottom";
 }) {
   return (
-    <text
-      style={{
-        fontFamily,
-        fontWeight: 700,
-        fontSize,
-        letterSpacing,
-        fill,
-      }}
-    >
+    <text className={variant === "top" ? styles.ringTextTop : styles.ringTextBottom}>
       <textPath href={`#${id}`} startOffset="50%" textAnchor="middle">
         {letters.map((letter, i) => (
           <tspan
             key={i}
-            style={{
-              opacity: 0,
-              animation: `tf-letter ${letter === " " ? 0 : 0.7}s ease ${
-                startDelay + i * letterGap
-              }s both`,
-            }}
+            className={styles.letter}
+            style={
+              {
+                "--tf-letter-duration": `${letter === " " ? 0 : 0.7}s`,
+                "--tf-letter-delay": `${startDelay + i * letterGap}s`,
+              } as React.CSSProperties
+            }
           >
             {letter}
           </tspan>
@@ -56,82 +44,14 @@ export default async function Hero() {
   const t = await getTranslations("hero");
 
   return (
-    <section
-      style={{
-        position: "relative",
-        minHeight: "100vh",
-        display: "flex",
-        flexDirection: "column",
-        alignItems: "center",
-        justifyContent: "center",
-        textAlign: "center",
-        padding: "120px 20px 80px",
-        overflow: "hidden",
-      }}
-    >
-      <video
-        src="/uploads/download.mp4"
-        autoPlay
-        muted
-        loop
-        playsInline
-        style={{
-          position: "absolute",
-          inset: 0,
-          zIndex: 0,
-          width: "100%",
-          height: "100%",
-          objectFit: "cover",
-        }}
-      />
-      <div
-        style={{
-          position: "absolute",
-          inset: 0,
-          zIndex: 1,
-          background:
-            "linear-gradient(180deg, oklch(20% 0.08 240 / 0.35) 0%, oklch(15% 0.05 250 / 0.25) 40%, oklch(15% 0.03 250 / 0.55) 70%, oklch(50% 0.01 95 / 0.3) 100%)",
-        }}
-      />
-      <div
-        style={{
-          position: "absolute",
-          top: -120,
-          left: -100,
-          width: 420,
-          height: 420,
-          borderRadius: "50%",
-          background: "oklch(70% 0.13 220 / 0.35)",
-          filter: "blur(80px)",
-          zIndex: 1,
-        }}
-      />
-      <div
-        style={{
-          position: "absolute",
-          bottom: -140,
-          right: -120,
-          width: 480,
-          height: 480,
-          borderRadius: "50%",
-          background: "oklch(52% 0.19 25 / 0.3)",
-          filter: "blur(90px)",
-          zIndex: 1,
-        }}
-      />
+    <section className={styles.section}>
+      <video src="/uploads/download.mp4" autoPlay muted loop playsInline className={styles.video} />
+      <div className={styles.gradientOverlay} />
+      <div className={styles.blobTop} />
+      <div className={styles.blobBottom} />
 
-      <div
-        style={{
-          position: "relative",
-          zIndex: 2,
-          width: "clamp(320px,50vw,520px)",
-          height: "clamp(320px,50vw,520px)",
-        }}
-      >
-        <svg
-          viewBox="0 0 300 300"
-          style={{ position: "absolute", inset: 0, width: "100%", height: "100%" }}
-        >
+      <div className={styles.ringWrapper}>
+        <svg viewBox="0 0 300 300" className={styles.ringSvg}>
           <defs>
             <path id="tf-ring-top" d="M 40,150 A 110,110 0 0 1 260,150" />
             <path id="tf-ring-bottom" d="M 40,150 A 110,110 0 0 0 260,150" />
@@ -141,141 +61,38 @@ export default async function Hero() {
             letters={TITLE_TOP}
             startDelay={0.05}
             letterGap={0.06}
-            fontSize={22}
-            letterSpacing={8}
-            fill="oklch(98% 0.005 90)"
+            variant="top"
           />
           <TitlePath
             id="tf-ring-bottom"
             letters={TITLE_BOTTOM}
             startDelay={0.7}
             letterGap={0.04}
-            fontSize={13}
-            letterSpacing={6}
-            fill="oklch(75% 0.17 25)"
-            fontFamily="var(--font-script)"
+            variant="bottom"
           />
         </svg>
-        <div
-          style={{
-            position: "absolute",
-            top: "50%",
-            left: "50%",
-            transform: "translate(-50%,-50%)",
-            width: "56%",
-            aspectRatio: "1",
-            borderRadius: "50%",
-            border: "1.5px solid oklch(98% 0.005 90 / 0.5)",
-            animation: "tf-ripple 2.6s ease-out 1.1s infinite",
-          }}
-        />
+        <div className={styles.ripple} />
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
-          src="/uploads/logo-timba-sin-letras.png"
-          alt="Timba Flow"
-          style={{
-            position: "absolute",
-            top: "50%",
-            left: "50%",
-            transform: "translate(-50%,-50%)",
-            height: "56%",
-            width: "auto",
-            filter: "drop-shadow(0 4px 24px oklch(0% 0 0 / 0.45))",
-            opacity: 0,
-            animation: "tf-tide 1.4s cubic-bezier(0.22,0.61,0.36,1) 0.15s both",
-          }}
-        />
+        <img src="/uploads/logo-timba-sin-letras.png" alt="Timba Flow" className={styles.logo} />
       </div>
 
-      <p
-        style={{
-          position: "relative",
-          zIndex: 2,
-          maxWidth: 560,
-          margin: "32px auto 0",
-          fontSize: "clamp(16px,2vw,20px)",
-          lineHeight: 1.5,
-          color: "oklch(92% 0.01 90)",
-          fontWeight: 500,
-          animation: "tf-in 1s cubic-bezier(0.16,1,0.3,1) 0.3s both",
-        }}
-      >
-        {t("subtitle")}
-      </p>
+      <p className={styles.subtitle}>{t("subtitle")}</p>
 
-      <div
-        style={{
-          position: "relative",
-          zIndex: 2,
-          marginTop: 40,
-          display: "flex",
-          gap: 16,
-          flexWrap: "wrap",
-          justifyContent: "center",
-          fontWeight: 700,
-          letterSpacing: 1,
-          animation: "tf-in 1s cubic-bezier(0.16,1,0.3,1) 0.45s both",
-        }}
-      >
-        <div
-          style={{
-            padding: "14px 26px",
-            border: "1.5px solid oklch(98% 0.005 90 / 0.4)",
-            borderRadius: 100,
-            fontSize: 14,
-          }}
-        >
-          {t("dates")}
-        </div>
-        <div
-          style={{
-            padding: "14px 26px",
-            border: "1.5px solid oklch(98% 0.005 90 / 0.4)",
-            borderRadius: 100,
-            fontSize: 14,
-          }}
-        >
-          {t("venue")}
-        </div>
+      <div className={styles.badgeRow}>
+        <div className={styles.badge}>{t("dates")}</div>
+        <div className={styles.badge}>{t("venue")}</div>
       </div>
 
       <a
         href={TICKET_URL}
         target="_blank"
         rel="noopener"
-        className="tf-btn tf-btn-fill-aqua"
-        style={{
-          position: "relative",
-          zIndex: 2,
-          marginTop: 44,
-          background: "oklch(98% 0.005 90)",
-          color: "oklch(20% 0.05 25)",
-          textDecoration: "none",
-          padding: "18px 44px",
-          borderRadius: 100,
-          fontWeight: 800,
-          fontSize: 16,
-          letterSpacing: 1,
-          animation: "tf-in 1s cubic-bezier(0.16,1,0.3,1) 0.6s both",
-        }}
+        className={`${styles.cta} tf-btn tf-btn-fill-aqua`}
       >
         {t("cta")}
       </a>
 
-      <div
-        style={{
-          position: "absolute",
-          zIndex: 2,
-          bottom: 28,
-          left: "50%",
-          transform: "translateX(-50%)",
-          animation: "tf-bob 2s ease-in-out infinite",
-          fontSize: 26,
-          opacity: 0.7,
-        }}
-      >
-        ↓
-      </div>
+      <div className={styles.scrollArrow}>↓</div>
     </section>
   );
 }
