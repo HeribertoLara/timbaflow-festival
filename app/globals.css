@@ -155,9 +155,6 @@ body {
 .tf-btn-fill-aqua::before {
   background: oklch(90% 0.06 200 / 0.4);
 }
-.tf-btn-fill-coral::before {
-  background: oklch(52% 0.19 25 / 0.25);
-}
 
 @keyframes tf-flow-bg {
   0% {
@@ -239,22 +236,6 @@ body {
     height: auto;
     overflow: visible;
   }
-}
-
-.tf-artist-card {
-  transition:
-    transform 0.5s cubic-bezier(0.16, 1, 0.3, 1),
-    box-shadow 0.5s ease;
-}
-.tf-artist-card:hover {
-  transform: translateY(-10px) scale(1.03);
-  box-shadow: 0 24px 50px oklch(0% 0 0 / 0.4);
-}
-.tf-artist-card img {
-  transition: transform 0.7s ease;
-}
-.tf-artist-card:hover img {
-  transform: scale(1.08);
 }
 
 .tf-carousel-btn {

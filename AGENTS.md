@@ -57,7 +57,6 @@ Nuevo utilitario `.tf-btn` en `app/globals.css` (pseudo-elemento `::before` que 
   z-index: 1;
 }
 .tf-btn-fill-aqua::before { background: oklch(90% 0.06 200 / 0.4); }
-.tf-btn-fill-coral::before { background: oklch(52% 0.19 25 / 0.25); }
 ```
 
 **Dónde aplicarlo** (solo `className`, sin cambios de lógica/contenido):
@@ -66,7 +65,7 @@ Nuevo utilitario `.tf-btn` en `app/globals.css` (pseudo-elemento `::before` que 
 - Footer: CTA → idem
 - FloatingCta: botón fijo → idem
 
-**Variante por fondo**: `tf-btn-fill-aqua` (wash turquesa claro, bueno sobre coral/fondo claro); `tf-btn-fill-coral` (wash coral, bueno sobre fondo claro).
+**Variante por fondo**: `tf-btn-fill-aqua` (wash turquesa claro, la única variante en uso hoy). Si se necesita un wash coral para un botón sobre fondo claro, agregar `.tf-btn-fill-coral::before { background: oklch(52% 0.19 25 / 0.25); }` siguiendo el mismo patrón (existió antes y se quitó por no tener ningún botón aplicándola).
 
 ## Tipografías (sin cambios)
 
