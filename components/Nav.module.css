@@ -1,0 +1,128 @@
+.nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px clamp(20px, 5vw, 64px);
+  background: linear-gradient(180deg, oklch(18% 0.03 250 / 0.85), transparent);
+  backdrop-filter: blur(6px);
+}
+
+.logoWrap {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.logo {
+  height: 44px;
+  width: auto;
+  object-fit: contain;
+}
+
+.links {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  font-size: 13px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  font-weight: 600;
+}
+
+.navLink {
+  color: oklch(98% 0.005 90);
+  text-decoration: none;
+}
+
+.switcher {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  border: 1.5px solid oklch(98% 0.005 90 / 0.4);
+  border-radius: 100px;
+  padding: 3px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+
+.switcherDesktop {
+  font-size: 12px;
+}
+
+.switcherMobile {
+  font-size: 15px;
+}
+
+.localeLink {
+  border-radius: 100px;
+  text-decoration: none;
+  color: oklch(98% 0.005 90);
+  background: transparent;
+}
+
+.switcherDesktop .localeLink {
+  padding: 6px 12px;
+}
+
+.switcherMobile .localeLink {
+  padding: 8px 14px;
+}
+
+.localeLinkActive {
+  color: oklch(20% 0.05 25);
+  background: oklch(98% 0.005 90);
+}
+
+.burger {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 8px;
+}
+
+.burgerBar {
+  width: 24px;
+  height: 2px;
+  background: oklch(98% 0.005 90);
+  display: block;
+}
+
+.mobileOverlay {
+  position: fixed;
+  inset: 0;
+  z-index: 49;
+  background: oklch(15% 0.03 250 / 0.98);
+  backdrop-filter: blur(8px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 32px;
+}
+
+.mobileLink {
+  color: oklch(98% 0.005 90);
+  text-decoration: none;
+  font-size: 22px;
+  letter-spacing: 1px;
+  font-weight: 700;
+}
+
+.closeBtn {
+  position: absolute;
+  top: 26px;
+  right: 24px;
+  background: none;
+  border: none;
+  color: oklch(98% 0.005 90);
+  font-size: 30px;
+  cursor: pointer;
+}

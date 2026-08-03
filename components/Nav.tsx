@@ -3,6 +3,7 @@
 import { useLocale, useTranslations } from "next-intl";
 import { useState } from "react";
 import { Link, usePathname } from "@/i18n/navigation";
+import styles from "./Nav.module.css";
 
 export default function Nav() {
   const t = useTranslations("nav");
@@ -19,33 +20,14 @@ export default function Nav() {
   ];
 
   const switcher = (size: "desktop" | "mobile") => (
-    <div
-      style={{
-        display: "flex",
-        alignItems: "center",
-        gap: 2,
-        border: "1.5px solid oklch(98% 0.005 90 / 0.4)",
-        borderRadius: 100,
-        padding: 3,
-        fontSize: size === "desktop" ? 12 : 15,
-        fontWeight: 700,
-        letterSpacing: 0.5,
-      }}
-    >
+    <div className={`${styles.switcher} ${size === "desktop" ? styles.switcherDesktop : styles.switcherMobile}`}>
       {(["es", "en"] as const).map((loc) => (
         <Link
           key={loc}
           href={pathname}
           locale={loc}
           onClick={() => size === "mobile" && setMenuOpen(false)}
-          style={{
-            padding: size === "desktop" ? "6px 12px" : "8px 14px",
-            borderRadius: 100,
-            textDecoration: "none",
-            color:
-              locale === loc ? "oklch(20% 0.05 25)" : "oklch(98% 0.005 90)",
-            background: locale === loc ? "oklch(98% 0.005 90)" : "transparent",
-          }}
+          className={`${styles.localeLink} ${locale === loc ? styles.localeLinkActive : ""}`}
         >
           {loc.toUpperCase()}
         </Link>
@@ -55,142 +37,37 @@ export default function Nav() {
 
   return (
     <>
-      <nav
-        style={{
-          position: "fixed",
-          top: 0,
-          left: 0,
-          right: 0,
-          zIndex: 50,
-          display: "flex",
-          alignItems: "center",
-          justifyContent: "space-between",
-          padding: "20px clamp(20px,5vw,64px)",
-          background:
-            "linear-gradient(180deg, oklch(18% 0.03 250 / 0.85), transparent)",
-          backdropFilter: "blur(6px)",
-        }}
-      >
-        <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
+      <nav className={styles.nav}>
+        <div className={styles.logoWrap}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src="/uploads/tf-logo-white.png"
-            alt="Timba Flow"
-            style={{ height: 44, width: "auto", objectFit: "contain" }}
-          />
+          <img src="/uploads/tf-logo-white.png" alt="Timba Flow" className={styles.logo} />
         </div>
 
-        <div
-          data-nav-links="1"
-          style={{
-            display: "flex",
-            alignItems: "center",
-            gap: 28,
-            fontSize: 13,
-            letterSpacing: 1,
-            textTransform: "uppercase",
-            fontWeight: 600,
-          }}
-        >
+        <div data-nav-links="1" className={styles.links}>
           {LINKS.map((link) => (
-            <a
-              key={link.href}
-              href={link.href}
-              style={{ color: "oklch(98% 0.005 90)", textDecoration: "none" }}
-            >
+            <a key={link.href} href={link.href} className={styles.navLink}>
               {link.label}
             </a>
           ))}
           {switcher("desktop")}
         </div>
 
-        <button
-          onClick={toggleMenu}
-          aria-label={t("menuAriaLabel")}
-          data-nav-burger="1"
-          style={{
-            display: "none",
-            flexDirection: "column",
-            gap: 5,
-            background: "none",
-            border: "none",
-            cursor: "pointer",
-            padding: 8,
-          }}
-        >
-          <span
-            style={{
-              width: 24,
-              height: 2,
-              background: "oklch(98% 0.005 90)",
-              display: "block",
-            }}
-          />
-          <span
-            style={{
-              width: 24,
-              height: 2,
-              background: "oklch(98% 0.005 90)",
-              display: "block",
-            }}
-          />
-          <span
-            style={{
-              width: 24,
-              height: 2,
-              background: "oklch(98% 0.005 90)",
-              display: "block",
-            }}
-          />
+        <button onClick={toggleMenu} aria-label={t("menuAriaLabel")} data-nav-burger="1" className={styles.burger}>
+          <span className={styles.burgerBar} />
+          <span className={styles.burgerBar} />
+          <span className={styles.burgerBar} />
         </button>
       </nav>
 
       {menuOpen && (
-        <div
-          style={{
-            position: "fixed",
-            inset: 0,
-            zIndex: 49,
-            background: "oklch(15% 0.03 250 / 0.98)",
-            backdropFilter: "blur(8px)",
-            display: "flex",
-            flexDirection: "column",
-            alignItems: "center",
-            justifyContent: "center",
-            gap: 32,
-          }}
-        >
+        <div className={styles.mobileOverlay}>
           {LINKS.map((link) => (
-            <a
-              key={link.href}
-              href={link.href}
-              onClick={toggleMenu}
-              style={{
-                color: "oklch(98% 0.005 90)",
-                textDecoration: "none",
-                fontSize: 22,
-                letterSpacing: 1,
-                fontWeight: 700,
-              }}
-            >
+            <a key={link.href} href={link.href} onClick={toggleMenu} className={styles.mobileLink}>
               {link.label}
             </a>
           ))}
           {switcher("mobile")}
-          <button
-            onClick={toggleMenu}
-            aria-label={t("closeAriaLabel")}
-            style={{
-              position: "absolute",
-              top: 26,
-              right: 24,
-              background: "none",
-              border: "none",
-              color: "oklch(98% 0.005 90)",
-              fontSize: 30,
-              cursor: "pointer",
-            }}
-          >
+          <button onClick={toggleMenu} aria-label={t("closeAriaLabel")} className={styles.closeBtn}>
             ×
           </button>
         </div>
