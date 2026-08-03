@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { useTranslations } from "next-intl";
 import { useReveal, revealStyle } from "./useReveal";
 import reveal from "./reveal.module.css";
+import styles from "./Intro.module.css";
 
 const TITLE_START = { l: 52, c: 0.19, h: 25 }; // rojo/coral
 const TITLE_END = { l: 24, c: 0.08, h: 250 }; // azul oscuro
@@ -42,7 +43,8 @@ function renderScrollText(
       return (
         <span
           key={ci}
-          style={{ color: titleColor(charProgress), transition: "color 0.05s linear" }}
+          className={styles.char}
+          style={{ "--tf-char-color": titleColor(charProgress) } as React.CSSProperties}
         >
           {ch}
         </span>
@@ -50,7 +52,7 @@ function renderScrollText(
     });
     idx += word.length;
     return (
-      <span key={wi} style={{ whiteSpace: "nowrap", display: "inline-block" }}>
+      <span key={wi} className={styles.word}>
         {letters}
       </span>
     );
@@ -105,63 +107,15 @@ export default function Intro() {
   const bandWidth = 2 / totalChars;
 
   return (
-    <section
-      ref={setRefs}
-      className="tf-panel-fill"
-      style={{
-        width: "100%",
-        display: "flex",
-        flexDirection: "column",
-        alignItems: "center",
-        justifyContent: "center",
-        padding: "24px",
-        textAlign: "center",
-        background: "linear-gradient(135deg, oklch(95% 0.02 90), oklch(90% 0.04 200), oklch(88% 0.06 195), oklch(92% 0.03 210), oklch(95% 0.02 90))",
-        backgroundSize: "200% 200%",
-        animation: "tf-flow-bg 8s ease infinite",
-        position: "relative",
-      }}
-    >
-      <div
-        className={reveal.reveal}
-        style={{ ...revealStyle(revealed), position: "relative", zIndex: 1, maxWidth: 900, margin: "0 auto" }}
-      >
-      <div
-        style={{
-          fontSize: 12,
-          letterSpacing: 4,
-          textTransform: "uppercase",
-          fontWeight: 700,
-          color: "oklch(70% 0.13 220)",
-          marginBottom: 20,
-        }}
-      >
-        {t("eyebrow")}
-      </div>
-      <h2
-        style={{
-          fontFamily: "var(--font-title)",
-          fontWeight: 700,
-          fontSize: "clamp(34px,5vw,64px)",
-          lineHeight: 1.05,
-          letterSpacing: 1,
-          margin: "0 0 24px",
-        }}
-      >
-        {renderScrollText(heading1, 0, totalChars, textProgress, bandWidth)}
-        <br />
-        {renderScrollText(heading2, heading1.length, totalChars, textProgress, bandWidth)}
-      </h2>
-      <p
-        style={{
-          fontSize: "clamp(16px,2vw,19px)",
-          lineHeight: 1.7,
-          color: "oklch(20% 0.06 250)",
-          fontWeight: 500,
-        }}
-      >
-        {t("body")}
-      </p>
+    <section ref={setRefs} className={`${styles.section} tf-panel-fill`}>
+      <div className={`${styles.contentWrap} ${reveal.reveal}`} style={revealStyle(revealed)}>
+        <div className={styles.eyebrow}>{t("eyebrow")}</div>
+        <h2 className={styles.heading}>
+          {renderScrollText(heading1, 0, totalChars, textProgress, bandWidth)}
+          <br />
+          {renderScrollText(heading2, heading1.length, totalChars, textProgress, bandWidth)}
+        </h2>
+        <p className={styles.body}>{t("body")}</p>
       </div>
     </section>
   );
