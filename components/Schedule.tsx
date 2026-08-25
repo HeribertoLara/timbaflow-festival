@@ -27,31 +27,31 @@ export default function Schedule() {
 
       <div className={styles.grid}>
         {SCHEDULE_DAYS.map((day) => {
-          const open = !!openDays[day.day];
+          const open = !!openDays[day.id];
           return (
             <div
-              key={day.day}
-              onClick={() => setOpenDays((s) => ({ ...s, [day.day]: !s[day.day] }))}
+              key={day.id}
+              onClick={() => setOpenDays((s) => ({ ...s, [day.id]: !s[day.id] }))}
               className={`tf-day-card ${styles.dayCard} ${open ? styles.dayCardOpen : ""}`}
             >
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src={day.img}
-                alt={`${t(`days.${day.day}.title`)} — ${t(`days.${day.day}.dateLabel`)}`}
+                alt={`${t(`days.${day.id}.title`)} — ${t(`days.${day.id}.dateLabel`)}`}
                 className={styles.cardImg}
               />
               <div className={styles.cardOverlay} />
 
-              <div className={styles.dateBadge}>{t(`days.${day.day}.dateLabel`)}</div>
+              <div className={styles.dateBadge}>{t(`days.${day.id}.dateLabel`)}</div>
 
               <div className={styles.textBlock}>
                 <div className={styles.dayLabel}>
                   {t("dayLabel")} {day.day}
                 </div>
-                <div className={styles.dayTitle}>{t(`days.${day.day}.title`)}</div>
+                <div className={styles.dayTitle}>{t(`days.${day.id}.title`)}</div>
 
                 <div className={styles.descWrap}>
-                  <p className={styles.desc}>{t(`days.${day.day}.desc`)}</p>
+                  <p className={styles.desc}>{t(`days.${day.id}.desc`)}</p>
                   {day.mapsUrl && (
                     <a
                       href={day.mapsUrl}

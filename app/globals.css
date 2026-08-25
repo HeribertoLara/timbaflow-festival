@@ -192,38 +192,12 @@ body {
   }
 }
 
-@keyframes tf-photo-reveal {
-  0% {
-    opacity: 0;
-    filter: grayscale(1) blur(6px);
-    transform: scale(1.08);
-    clip-path: inset(0 0 100% 0);
-  }
-  100% {
-    opacity: 1;
-    filter: grayscale(0) blur(0);
-    transform: scale(1);
-    clip-path: inset(0 0 0% 0);
-  }
-}
-
-.tf-lineup-mobile {
-  display: none;
-}
-
 .tf-panel-fill {
   height: 100%;
   overflow: hidden;
 }
 
 @media (max-width: 720px) {
-  .tf-lineup-desktop {
-    display: none;
-  }
-  .tf-lineup-mobile {
-    display: block;
-  }
-
   /* Mobile scrolls a lot more than desktop: the pinned sticky-stack cover
      effect (Lineup sliding over Intro) fights that, so on small screens
      both panels flow normally instead of being pinned to 100vh. */

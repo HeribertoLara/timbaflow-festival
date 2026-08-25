@@ -1,206 +1,239 @@
 "use client";
 
-import { useTranslations } from "next-intl";
 import { useEffect, useRef, useState } from "react";
-import { ARTISTS } from "@/lib/data";
-import { useReveal } from "./useReveal";
+import { useTranslations } from "next-intl";
+import { FiChevronsDown } from "react-icons/fi";
+import { ARTISTS, type Artist } from "@/lib/data";
 import styles from "./Lineup.module.css";
+
+const ARTIST_COUNT = ARTISTS.length;
+const ANGLE_STEP = 360 / ARTIST_COUNT;
+const VISIBLE_ARC_DEG = 70;
+const ROTATE_FACTOR = 0.3;
+
+type WheelConfig = {
+  radiusX: number;
+  radiusY: number;
+};
+
+const DESKTOP_CONFIG: WheelConfig = { radiusX: 860, radiusY: 108 };
+const MOBILE_CONFIG: WheelConfig = { radiusX: 330, radiusY: 60 };
+
+function clamp(value: number, lo: number, hi: number) {
+  return Math.min(hi, Math.max(lo, value));
+}
+
+function normalizeAngle(deg: number) {
+  let a = deg % 360;
+  if (a > 180) a -= 360;
+  if (a <= -180) a += 360;
+  return a;
+}
 
 export default function Lineup() {
   const t = useTranslations("lineup");
-  const { ref: sectionRef, revealed } = useReveal<HTMLElement>();
-  const listRef = useRef<HTMLDivElement | null>(null);
-  const floatRef = useRef<HTMLDivElement | null>(null);
-  const target = useRef({ x: 0, y: 0 });
-  const current = useRef({ x: 0, y: 0 });
-  const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
-  const stackOuterRef = useRef<HTMLDivElement | null>(null);
-  const cardRefs = useRef<(HTMLDivElement | null)[]>([]);
-  const counterRef = useRef<HTMLDivElement | null>(null);
+  const wheelOuterRef = useRef<HTMLDivElement | null>(null);
+  const cardRefs = useRef<(HTMLLIElement | null)[]>([]);
+  const activeFlagsRef = useRef<boolean[]>(new Array(ARTIST_COUNT).fill(false));
+  const [reducedMotion, setReducedMotion] = useState(false);
+  const [revealedIndex, setRevealedIndex] = useState<number | null>(null);
+  const revealedIndexRef = useRef<number | null>(null);
+  revealedIndexRef.current = revealedIndex;
 
   useEffect(() => {
-    let frame: number;
-    const loop = () => {
-      current.current.x += (target.current.x - current.current.x) * 0.16;
-      current.current.y += (target.current.y - current.current.y) * 0.16;
-      if (floatRef.current) {
-        floatRef.current.style.setProperty("--tf-float-x", `${current.current.x}px`);
-        floatRef.current.style.setProperty("--tf-float-y", `${current.current.y}px`);
-      }
-      frame = requestAnimationFrame(loop);
-    };
-    frame = requestAnimationFrame(loop);
-    return () => cancelAnimationFrame(frame);
+    const mql = window.matchMedia("(prefers-reduced-motion: reduce)");
+    setReducedMotion(mql.matches);
+    const onChange = (e: MediaQueryListEvent) => setReducedMotion(e.matches);
+    mql.addEventListener("change", onChange);
+    return () => mql.removeEventListener("change", onChange);
   }, []);
 
+  // Pinned-scroll wheel: a single continuous scroll progress spins a full circle
+  // of 16 evenly-spaced cards. Only the front-facing arc (|theta| < VISIBLE_ARC_DEG)
+  // renders — cards never overlap because they're always ANGLE_STEP apart; they
+  // disappear by rotating to the back of the wheel, not by stacking.
   useEffect(() => {
-    const n = ARTISTS.length;
+    if (reducedMotion) return;
+    const outer = wheelOuterRef.current;
+    if (!outer) return;
+
+    const breakpoint = window.matchMedia("(min-width: 720px)");
+    let config: WheelConfig = breakpoint.matches ? DESKTOP_CONFIG : MOBILE_CONFIG;
+    const onBreakpointChange = () => {
+      config = breakpoint.matches ? DESKTOP_CONFIG : MOBILE_CONFIG;
+    };
+    onBreakpointChange();
+
     let ticking = false;
     const update = () => {
       ticking = false;
-      const outer = stackOuterRef.current;
-      if (!outer) return;
       const rect = outer.getBoundingClientRect();
       const vh = window.innerHeight;
       const scrollable = rect.height - vh;
-      const progress = scrollable > 0 ? Math.min(1, Math.max(0, -rect.top / scrollable)) : 0;
+      const progress = scrollable > 0 ? clamp(-rect.top / scrollable, 0, 1) : 0;
+      const rotation = progress * 360;
+
+      let revealedStillActive = true;
 
       cardRefs.current.forEach((card, i) => {
         if (!card) return;
-        const p = Math.min(1, Math.max(0, progress * n - i));
-        const restX = Math.min(i, 3) * 4;
-        const restY = Math.min(i, 3) * 4;
-        const restRotate = (i % 2 === 0 ? 1 : -1) * (2 + (i % 3));
-        const rotate = restRotate + p * (i % 2 === 0 ? -16 : 16);
-        const scale = 1 - p * 0.06;
-        card.style.setProperty("--tf-card-tx", `${restX}px`);
-        card.style.setProperty("--tf-card-ty", `calc(${restY}px + ${p * -130}%)`);
-        card.style.setProperty("--tf-card-rotate", `${rotate}deg`);
-        card.style.setProperty("--tf-card-scale", String(scale));
-        card.style.setProperty("--tf-card-opacity", String(Math.max(0, 1 - p * 1.15)));
-        card.style.setProperty("--tf-card-z", String(n - i));
+        const theta = normalizeAngle(rotation - i * ANGLE_STEP);
+        const absTheta = Math.abs(theta);
+        const front = clamp(1 - absTheta / VISIBLE_ARC_DEG, 0, 1);
+        const visibility = Math.pow(front, 1.4);
+        const thetaRad = (theta * Math.PI) / 180;
+
+        const x = config.radiusX * Math.sin(thetaRad);
+        const y = config.radiusY * (1 - Math.cos(thetaRad));
+        const rotate = theta * ROTATE_FACTOR;
+        const scale = 0.6 + 0.4 * visibility;
+        const opacity = absTheta >= VISIBLE_ARC_DEG ? 0 : visibility;
+        const zIndex = Math.round(1000 * visibility);
+        const isActive = opacity > 0.05;
+
+        card.style.setProperty("--tf-wheel-x", `${x}px`);
+        card.style.setProperty("--tf-wheel-y", `${y}px`);
+        card.style.setProperty("--tf-wheel-rotate", `${rotate}deg`);
+        card.style.setProperty("--tf-wheel-scale", String(scale));
+        card.style.setProperty("--tf-wheel-opacity", String(opacity));
+        card.style.setProperty("--tf-wheel-z", String(zIndex));
+        card.classList.toggle(styles.cardActive, isActive);
+        activeFlagsRef.current[i] = isActive;
+
+        if (i === revealedIndexRef.current && !isActive) revealedStillActive = false;
       });
 
-      const activeIdx = Math.min(n - 1, Math.floor(progress * n));
-      if (counterRef.current) {
-        counterRef.current.textContent = `${String(activeIdx + 1).padStart(2, "0")} / ${String(n).padStart(2, "0")}`;
-      }
+      if (!revealedStillActive) setRevealedIndex(null);
     };
+
+    let rafId: number | null = null;
     const onScroll = () => {
       if (ticking) return;
       ticking = true;
-      requestAnimationFrame(update);
+      rafId = requestAnimationFrame(update);
     };
+
     update();
     window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("resize", onScroll);
+    breakpoint.addEventListener("change", onBreakpointChange);
     return () => {
+      if (rafId !== null) cancelAnimationFrame(rafId);
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("resize", onScroll);
+      breakpoint.removeEventListener("change", onBreakpointChange);
     };
-  }, []);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [reducedMotion]);
 
-  const onListMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
-    const rect = listRef.current?.getBoundingClientRect();
-    if (!rect) return;
-    target.current = {
-      x: e.clientX - rect.left + 28,
-      y: e.clientY - rect.top - 190,
-    };
+  const handleTap = (i: number) => {
+    setRevealedIndex((cur) => (cur === i ? null : i));
   };
 
-  return (
-    <section id="lineup" ref={sectionRef} className={`${styles.section} tf-panel-fill`}>
-      <div className={styles.headerBlock}>
-        <div className={styles.eyebrow}>{t("eyebrow")}</div>
-        <h2 className={styles.heading}>{t("heading")}</h2>
-        <div className={styles.subtext}>{t("subtext")}</div>
-      </div>
+  const handleKeyDown = (e: React.KeyboardEvent, i: number) => {
+    if (e.key === "Enter" || e.key === " ") {
+      e.preventDefault();
+      handleTap(i);
+    }
+  };
 
-      {/* Desktop: index list with cursor-follow photo reveal */}
-      <div
-        className={`tf-lineup-desktop ${styles.desktopList}`}
-        ref={listRef}
-        onMouseMove={onListMouseMove}
-        onMouseLeave={() => setHoveredIndex(null)}
-      >
-        {ARTISTS.map((artist, i) => {
-          const delay = Math.min(i, 6) * 0.05;
-          const active = hoveredIndex === i;
-          const dimmed = hoveredIndex !== null && !active;
-          return (
-            <div
-              key={artist.name}
-              onMouseEnter={() => setHoveredIndex(i)}
-              className={`${styles.row} ${active ? styles.rowActive : ""} ${dimmed ? styles.rowDimmed : ""}`}
-              style={
-                {
-                  "--tf-row-clip": revealed ? "inset(0 0% 0 0)" : "inset(0 100% 0 0)",
-                  "--tf-row-opacity": revealed ? 1 : 0,
-                  "--tf-row-delay": `${delay}s`,
-                } as React.CSSProperties
-              }
-            >
-              <div className={styles.rowIndex}>{String(i + 1).padStart(2, "0")}</div>
-              <div className={styles.rowName}>{artist.name}</div>
-              <div className={styles.rowRole}>{t(artist.isGroup ? "roleGroup" : "roleSolo")}</div>
-            </div>
-          );
-        })}
+  const handleSkip = () => {
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    document.getElementById("horario")?.scrollIntoView({
+      behavior: reduceMotion ? "auto" : "smooth",
+      block: "start",
+    });
+  };
 
-        {/* Floating cursor-follow photo */}
-        <div
-          ref={floatRef}
-          className={`${styles.floatingPhoto} ${hoveredIndex !== null ? styles.floatingPhotoVisible : ""}`}
-        >
-          {hoveredIndex !== null && (
-            <div key={hoveredIndex} className={styles.photoInner}>
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src={ARTISTS[hoveredIndex].img}
-                alt={ARTISTS[hoveredIndex].name}
-                className={styles.photoImg}
-                style={{ objectPosition: ARTISTS[hoveredIndex].pos }}
-              />
-            </div>
-          )}
-        </div>
-
-        <div
-          className={`${styles.counterFloating} ${hoveredIndex !== null ? styles.counterFloatingVisible : ""}`}
-        >
-          {String((hoveredIndex ?? 0) + 1).padStart(2, "0")} / {String(ARTISTS.length).padStart(2, "0")}
-        </div>
-      </div>
-
-      {/* Mobile: scroll-driven photo stack — each card flips away upward to reveal the next */}
-      <div
-        className={`tf-lineup-mobile ${styles.mobileStack}`}
-        ref={stackOuterRef}
-        style={{ "--tf-stack-height": `${ARTISTS.length * 55}vh` } as React.CSSProperties}
-      >
-        <div className={styles.stackSticky}>
-          <div className={styles.stackFrame}>
-            {ARTISTS.map((artist, i) => (
-              <div
-                key={artist.name}
-                ref={(el) => {
-                  cardRefs.current[i] = el;
-                }}
-                className={styles.stackCard}
+  const renderCard = (artist: Artist, i: number) => (
+    <div className={styles.cardInner}>
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img
+        src={artist.img}
+        alt={artist.name}
+        draggable={false}
+        className={styles.cardImg}
+        style={{ objectPosition: artist.pos }}
+      />
+      {!artist.flyer && (
+        <>
+          <div className={styles.cardOverlay} />
+          <span className={styles.cardBadge}>{String(i + 1).padStart(2, "0")}</span>
+          <div className={styles.cardTextBlock}>
+            <h3 className={styles.cardName}>{artist.name}</h3>
+            <p className={styles.cardRole}>{t(artist.isGroup ? "roleGroup" : "roleSolo")}</p>
+            {artist.instagram && (
+              <a
+                href={`https://instagram.com/${artist.instagram}`}
+                target="_blank"
+                rel="noopener"
+                className={styles.cardInstagram}
               >
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src={artist.img}
-                  alt={artist.name}
-                  className={styles.cardImg}
-                  style={{ objectPosition: artist.pos }}
-                />
-                <div className={styles.cardOverlay} />
-                <div className={styles.cardBadge}>{String(i + 1).padStart(2, "0")}</div>
-                <div className={styles.cardTextBlock}>
-                  <div className={styles.cardName}>{artist.name}</div>
-                  <div className={styles.cardRole}>{t(artist.isGroup ? "roleGroup" : "roleSolo")}</div>
-                  {artist.instagram && (
-                    <a
-                      href={`https://instagram.com/${artist.instagram}`}
-                      target="_blank"
-                      rel="noopener"
-                      className={styles.cardInstagram}
-                    >
-                      @{artist.instagram}
-                    </a>
-                  )}
-                </div>
-              </div>
-            ))}
+                @{artist.instagram}
+              </a>
+            )}
           </div>
+        </>
+      )}
+    </div>
+  );
 
-          <div ref={counterRef} className={styles.counterFixed}>
-            01 / {String(ARTISTS.length).padStart(2, "0")}
+  const headerContent = (
+    <>
+      <p className={styles.eyebrow}>{t("eyebrow")}</p>
+      <h2 className={styles.heading}>{t("heading")}</h2>
+      <p className={styles.subtext}>{t("subtext")}</p>
+    </>
+  );
+
+  return (
+    <section id="lineup" className={styles.section}>
+      {reducedMotion ? (
+        <>
+          <div className={styles.headerBlock}>{headerContent}</div>
+          <ul className={styles.staticGrid}>
+            {ARTISTS.map((artist, i) => (
+              <li key={artist.name} className={`${styles.card} ${styles.cardStatic}`}>
+                {renderCard(artist, i)}
+              </li>
+            ))}
+          </ul>
+        </>
+      ) : (
+        <div ref={wheelOuterRef} className={styles.wheelOuter}>
+          <div className={styles.wheelSticky}>
+            <div className={`${styles.headerBlock} ${styles.headerBlockPinned}`}>{headerContent}</div>
+            <ul className={styles.wheelFrame}>
+              {ARTISTS.map((artist, i) => (
+                <li
+                  key={artist.name}
+                  ref={(el) => {
+                    cardRefs.current[i] = el;
+                  }}
+                  className={`${styles.card} ${activeFlagsRef.current[i] ? styles.cardActive : ""} ${
+                    revealedIndex === i ? styles.cardRevealed : ""
+                  }`}
+                  onClick={() => !artist.flyer && handleTap(i)}
+                  onKeyDown={!artist.flyer ? (e) => handleKeyDown(e, i) : undefined}
+                  role={!artist.flyer ? "button" : undefined}
+                  tabIndex={!artist.flyer ? 0 : undefined}
+                  aria-label={!artist.flyer ? artist.name : undefined}
+                >
+                  {renderCard(artist, i)}
+                </li>
+              ))}
+            </ul>
+
+            <button
+              onClick={handleSkip}
+              aria-label={t("skipAriaLabel")}
+              className={styles.skipBtn}
+            >
+              <FiChevronsDown />
+            </button>
           </div>
         </div>
-      </div>
+      )}
     </section>
   );
 }

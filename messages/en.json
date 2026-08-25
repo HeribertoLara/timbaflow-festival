@@ -25,12 +25,13 @@
   },
   "lineup": {
     "eyebrow": "Lineup 2026",
-    "heading": "CONFIRMED ARTISTS",
+    "heading": "GUEST ARTISTS",
     "subtext": "The artists confirmed for this year's festival",
     "roleSolo": "Confirmed Artist",
     "roleGroup": "Confirmed Artists",
     "prevAriaLabel": "Previous",
-    "nextAriaLabel": "Next"
+    "nextAriaLabel": "Next",
+    "skipAriaLabel": "Skip to schedule"
   },
   "schedule": {
     "eyebrow": "Schedule",
@@ -44,17 +45,22 @@
       "04": {
         "dateLabel": "DEC 4",
         "title": "Welcome Day",
-        "desc": "Check-in and a welcome social at Hotel Boutique Caché."
+        "desc": "Check-in and a welcome social at host hotel The Palm."
       },
       "05": {
         "dateLabel": "DEC 5",
-        "title": "Workshops",
+        "title": "Workshops & Open Rumba",
         "desc": "Timba and son dance workshops at host hotel The Palm."
       },
       "06": {
         "dateLabel": "DEC 6",
         "title": "Live Shows",
         "desc": "Live performances at host hotel The Palm."
+      },
+      "06-color-party": {
+        "dateLabel": "DEC 6",
+        "title": "Color Party",
+        "desc": "Outdoor color party at host hotel The Palm."
       },
       "07": {
         "dateLabel": "DEC 7",
@@ -68,6 +74,7 @@
     "heading": "CHOOSE YOUR PASS",
     "subtext": "One pass, priced in stages — the sooner you buy, the less you pay",
     "buyButton": "BUY NOW",
+    "ribbonLabel": "PRICE GOES UP SOON",
     "prevAriaLabel": "Previous",
     "nextAriaLabel": "Next",
     "features": [
@@ -92,7 +99,7 @@
       },
       "presale2": {
         "label": "Presale Two",
-        "validity": "Valid October 1–30"
+        "validity": "Valid October 1–31"
       },
       "presale3": {
         "label": "Presale Three",
@@ -126,15 +133,15 @@
       },
       {
         "q": "How much is the pass and how do prices go up?",
-        "a": "There's one all-access pass, priced in stages. The Founder Pass costs {founderPrice}, exclusive to the first 40 tickets and valid through August 31 or while supplies last. After that, it rises in presale stages: {presale1Price} through September 30, {presale2Price} from October 1–30, and {presale3Price} from November 1 to December 4."
+        "a": "There's one all-access pass, priced in stages. The Founder Pass costs {founderPrice}, exclusive to the first 40 tickets and valid through August 31 or while supplies last. After that, it rises in presale stages: {presale1Price} through September 30, {presale2Price} from October 1–31, and {presale3Price} from November 1 to December 4."
       },
       {
-        "q": "Does the host hotel offer stay packages?",
-        "a": "Yes — the pass includes accommodation and transfers at The Palm."
+        "q": "Is there a discount at the host hotel for attending Timba Flow?",
+        "a": "Yes, there are exclusive discounts for Timba Flow attendees."
       },
       {
-        "q": "What's the refund policy?",
-        "a": "Refund details will be published soon, alongside official pricing."
+        "q": "Do I have to stay at the host hotel?",
+        "a": "No, it's optional — the Full Pass works no matter where you stay, so pick whatever fits you best."
       }
     ]
   },

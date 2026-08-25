@@ -30,7 +30,7 @@ export default async function Home({
         <div className={`tf-stack-panel ${styles.panelIntro}`}>
           <Intro />
         </div>
-        <div className={`tf-stack-panel ${styles.panelLineup}`}>
+        <div className={styles.panelLineup}>
           <Lineup />
         </div>
       </div>

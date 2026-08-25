@@ -25,12 +25,13 @@
   },
   "lineup": {
     "eyebrow": "Lineup 2026",
-    "heading": "ARTISTAS CONFIRMADOS",
+    "heading": "ARTISTAS INVITADOS",
     "subtext": "Los artistas confirmados para esta edición",
     "roleSolo": "Artista Confirmado",
     "roleGroup": "Artistas Confirmados",
     "prevAriaLabel": "Anterior",
-    "nextAriaLabel": "Siguiente"
+    "nextAriaLabel": "Siguiente",
+    "skipAriaLabel": "Saltar al horario"
   },
   "schedule": {
     "eyebrow": "Programa",
@@ -44,17 +45,22 @@
       "04": {
         "dateLabel": "4 DIC",
         "title": "Bienvenida",
-        "desc": "Registro, check-in y social de bienvenida en Hotel Boutique Caché."
+        "desc": "Registro, check-in y social de bienvenida en el hotel sede The Palm."
       },
       "05": {
         "dateLabel": "5 DIC",
-        "title": "Workshops",
+        "title": "Workshops y Rumba Abierta",
         "desc": "Clases de timba y son en el hotel sede The Palm."
       },
       "06": {
         "dateLabel": "6 DIC",
         "title": "Shows en Vivo",
         "desc": "Presentaciones en vivo en el hotel sede The Palm."
+      },
+      "06-color-party": {
+        "dateLabel": "6 DIC",
+        "title": "Color Party",
+        "desc": "Fiesta de colores al aire libre en el hotel sede The Palm."
       },
       "07": {
         "dateLabel": "7 DIC",
@@ -68,6 +74,7 @@
     "heading": "ELIGE TU PASE",
     "subtext": "Un solo pase, el precio sube por etapas — entre más pronto compres, menos pagas",
     "buyButton": "COMPRAR",
+    "ribbonLabel": "PRECIO SUBE PRONTO",
     "prevAriaLabel": "Anterior",
     "nextAriaLabel": "Siguiente",
     "features": [
@@ -92,7 +99,7 @@
       },
       "presale2": {
         "label": "Preventa Dos",
-        "validity": "Vigencia: 1 al 30 de octubre"
+        "validity": "Vigencia: 1 al 31 de octubre"
       },
       "presale3": {
         "label": "Preventa Tres",
@@ -126,15 +133,15 @@
       },
       {
         "q": "¿Cuánto cuesta el pase y cómo suben los precios?",
-        "a": "Hay un solo pase, con acceso completo al festival. El precio sube por etapas: el Pase Fundador cuesta {founderPrice}, exclusivo para los primeros 40 boletos y válido hasta el 31 de agosto o agotar existencias. Después sube por preventas: {presale1Price} hasta el 30 de septiembre, {presale2Price} del 1 al 30 de octubre, y {presale3Price} del 1 de noviembre al 4 de diciembre."
+        "a": "Hay un solo pase, con acceso completo al festival. El precio sube por etapas: el Pase Fundador cuesta {founderPrice}, exclusivo para los primeros 40 boletos y válido hasta el 31 de agosto o agotar existencias. Después sube por preventas: {presale1Price} hasta el 30 de septiembre, {presale2Price} del 1 al 31 de octubre, y {presale3Price} del 1 de noviembre al 4 de diciembre."
       },
       {
-        "q": "¿El hotel sede tiene paquetes de hospedaje?",
-        "a": "Sí, el pase incluye hospedaje y traslados en The Palm."
+        "q": "¿Hay descuento en el hotel sede por asistir a Timba Flow?",
+        "a": "Sí, hay descuentos exclusivos para asistentes de Timba Flow."
       },
       {
-        "q": "¿Hay política de reembolso?",
-        "a": "Los detalles de reembolso se publicarán próximamente junto con los precios oficiales."
+        "q": "¿Es necesario hospedarme en el hotel sede?",
+        "a": "No, es opcional al Full Pass — puedes hospedarte donde más te acomode y disfrutar igual del festival."
       }
     ]
   },

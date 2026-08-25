@@ -1,39 +1,33 @@
 .section {
   position: relative;
-  padding: 120px 24px;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  padding: 100px 24px;
   overflow: hidden;
   background: oklch(78% 0.07 200);
 }
 
-.bgImage {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  z-index: 0;
-}
-
-.washOverlay {
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  background: linear-gradient(
-    180deg,
-    oklch(97% 0.015 95 / 0.2) 0%,
-    oklch(97% 0.015 95 / 0.5) 50%,
-    oklch(97% 0.015 95 / 0.2) 100%
-  );
-}
-
 .contentWrap {
   position: relative;
-  z-index: 2;
+  width: 100%;
+  max-width: 1180px;
+  margin: 0 auto;
 }
 
-.headerBlock {
-  text-align: center;
-  margin-bottom: 40px;
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+  gap: 64px;
+  align-items: center;
+}
+
+/* Text column */
+
+.textCol {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
 }
 
 .eyebrow {
@@ -41,35 +35,48 @@
   letter-spacing: 4px;
   text-transform: uppercase;
   font-weight: 700;
-  color: oklch(75% 0.17 25);
+  color: oklch(52% 0.19 25);
   margin-bottom: 16px;
 }
 
 .heading {
   font-family: var(--font-title);
   font-weight: 700;
-  font-size: clamp(36px, 6vw, 64px);
+  font-size: clamp(40px, 6.5vw, 80px);
+  line-height: 1.02;
+  letter-spacing: 0.5px;
   margin: 0;
-  letter-spacing: 1px;
   color: oklch(20% 0.06 250);
 }
 
+.word {
+  display: inline-block;
+  opacity: 0;
+  margin-right: 0.26em;
+}
+
+.word:last-child {
+  margin-right: 0;
+}
+
+.wordRevealed {
+  animation: global(tf-letter) 0.7s ease var(--tf-word-delay, 0s) both;
+}
+
 .subtext {
-  font-size: 14px;
+  font-size: 15px;
   opacity: 0.75;
-  margin-top: 10px;
-  max-width: 480px;
-  margin-left: auto;
-  margin-right: auto;
+  margin-top: 18px;
+  max-width: 460px;
+  color: oklch(20% 0.06 250);
 }
 
 .featureRow {
-  max-width: 720px;
-  margin: 0 auto 48px;
   display: flex;
   flex-wrap: wrap;
-  justify-content: center;
   gap: 10px;
+  margin-top: 28px;
+  margin-bottom: 32px;
 }
 
 .featureBadge {
@@ -77,96 +84,65 @@
   font-weight: 600;
   padding: 6px 14px;
   border-radius: 100px;
-  background: oklch(98% 0.005 90 / 0.1);
-  border: 1px solid oklch(98% 0.005 90 / 0.18);
+  background: oklch(98% 0.005 90 / 0.35);
+  border: 1px solid oklch(20% 0.06 250 / 0.14);
+  color: oklch(20% 0.06 250);
 }
 
-.carouselWrap {
-  position: relative;
-  max-width: 1200px;
-  margin: 0 auto;
-}
-
-.track {
-  display: flex;
-  gap: 24px;
-  overflow-x: auto;
-  scroll-snap-type: x proximity;
-  padding: 8px calc(18vw) 32px calc(18vw);
-  scrollbar-width: none;
-}
+/* Price / CTA card */
 
 .tierCard {
-  flex: 0 0 auto;
-  width: min(78vw, 270px);
-  scroll-snap-align: center;
-  border-radius: 22px;
-  padding: 32px 26px;
-  background: oklch(20% 0.04 250 / 0.8);
-  border: 1px solid oklch(98% 0.005 90 / 0.16);
-  box-shadow: 0 10px 30px oklch(0% 0 0 / 0.3);
-  transform: scale(1);
+  width: 100%;
+  max-width: 420px;
+  border-radius: 24px;
+  padding: 40px 32px;
+  background: linear-gradient(160deg, oklch(52% 0.19 25), oklch(40% 0.16 20));
+  box-shadow: 0 24px 60px oklch(20% 0.1 25 / 0.35);
   display: flex;
   flex-direction: column;
 }
 
-.tierCardFounder {
-  width: min(84vw, 320px);
-  padding: 40px 32px;
-  background: linear-gradient(160deg, oklch(52% 0.19 25), oklch(40% 0.16 20));
-  border: none;
-  box-shadow: 0 20px 50px oklch(20% 0.1 25 / 0.4);
-  transform: scale(1.05);
+.tierCardSkeleton {
+  width: 100%;
+  max-width: 420px;
+  min-height: 260px;
+  border-radius: 24px;
+  background: oklch(20% 0.04 250 / 0.15);
 }
 
 .tierLabel {
   display: inline-block;
   align-self: flex-start;
-  font-size: 10px;
-  font-weight: 800;
-  letter-spacing: 1px;
-  text-transform: uppercase;
-  padding: 5px 12px;
-  border-radius: 100px;
-  margin-bottom: 14px;
-  background: oklch(52% 0.19 25);
-  color: white;
-}
-
-.tierCardFounder .tierLabel {
   font-family: var(--font-script);
   font-size: 20px;
   font-weight: 400;
   letter-spacing: -0.5px;
-  text-transform: none;
+  padding: 5px 12px;
+  border-radius: 100px;
+  margin-bottom: 14px;
   background: white;
   color: oklch(40% 0.16 20);
 }
 
 .tierPrice {
-  font-size: 32px;
+  font-size: 44px;
   font-weight: 800;
   line-height: 1;
-}
-
-.tierCardFounder .tierPrice {
-  font-size: 44px;
+  color: oklch(98% 0.005 90);
 }
 
 .tierNote {
   font-size: 12px;
   margin-top: 10px;
   opacity: 0.9;
+  color: oklch(98% 0.005 90);
 }
 
 .tierValidity {
   font-size: 12px;
-  margin-top: 10px;
-  opacity: 0.7;
-}
-
-.tierCardFounder .tierValidity {
   margin-top: 4px;
+  opacity: 0.7;
+  color: oklch(98% 0.005 90);
 }
 
 .tierCta {
@@ -176,48 +152,156 @@
   padding: 14px;
   border-radius: 100px;
   font-weight: 800;
-  background: oklch(98% 0.005 90 / 0.1);
-  color: oklch(98% 0.005 90);
-  border: 1px solid oklch(98% 0.005 90 / 0.3);
-}
-
-.tierCardFounder .tierCta {
   background: white;
   color: oklch(40% 0.16 20);
   border: none;
 }
 
-.navBtn {
-  position: absolute;
-  top: calc(50% - 24px);
-  transform: translateY(-50%);
-  width: 48px;
-  height: 48px;
-  border-radius: 50%;
-  border: none;
-  background: oklch(98% 0.005 90 / 0.14);
-  color: oklch(98% 0.005 90);
-  backdrop-filter: blur(6px);
-  cursor: pointer;
-  font-size: 20px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  z-index: 3;
-}
-
-.navBtnPrev {
-  left: -8px;
-}
-
-.navBtnNext {
-  right: -8px;
-}
-
 .savingsNote {
-  text-align: center;
-  margin-top: 32px;
+  margin-top: 24px;
   font-size: 13px;
   font-weight: 700;
-  color: oklch(75% 0.17 25);
+  color: oklch(45% 0.16 20);
+}
+
+/* Photo column */
+
+.photoCol {
+  position: relative;
+}
+
+.photoFrame {
+  position: relative;
+  overflow: hidden;
+  border-radius: 22px;
+  aspect-ratio: 16 / 9;
+  opacity: 0;
+  box-shadow: 0 30px 70px oklch(20% 0.06 250 / 0.25);
+}
+
+.photoFrameRevealed {
+  animation: global(tf-tide) 1.4s cubic-bezier(0.22, 0.61, 0.36, 1) both;
+}
+
+.photoImg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.ribbonClip {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 170px;
+  height: 170px;
+  overflow: hidden;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.ribbon {
+  position: absolute;
+  top: 30px;
+  left: -52px;
+  width: 220px;
+  transform: rotate(-45deg);
+  background: linear-gradient(120deg, oklch(52% 0.19 25), oklch(45% 0.18 22));
+  color: oklch(98% 0.005 90);
+  text-align: center;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  padding: 7px 0;
+  box-shadow: 0 4px 10px oklch(20% 0.1 25 / 0.35);
+}
+
+@media (max-width: 720px) {
+  .grid {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+
+  .photoCol {
+    order: -1;
+  }
+
+  .photoFrame {
+    aspect-ratio: 16 / 9;
+    border-radius: 16px;
+  }
+
+  .ribbonClip {
+    width: 120px;
+    height: 120px;
+  }
+
+  .ribbon {
+    top: 20px;
+    left: -40px;
+    width: 165px;
+    font-size: 9px;
+    padding: 5px 0;
+    letter-spacing: 1.5px;
+  }
+
+  .textCol {
+    align-items: center;
+    text-align: center;
+  }
+
+  .eyebrow {
+    font-size: 11px;
+    margin-bottom: 10px;
+  }
+
+  .heading {
+    font-size: clamp(30px, 9vw, 42px);
+  }
+
+  .subtext {
+    font-size: 13px;
+    max-width: none;
+    margin: 10px auto 0;
+  }
+
+  .featureRow {
+    justify-content: center;
+    gap: 6px;
+    margin-top: 14px;
+    margin-bottom: 14px;
+  }
+
+  .featureBadge {
+    font-size: 10px;
+    padding: 4px 10px;
+  }
+
+  .tierCard,
+  .tierCardSkeleton {
+    max-width: 340px;
+    margin: 0 auto;
+  }
+
+  .tierCard {
+    padding: 28px 24px;
+    border-radius: 18px;
+  }
+
+  .tierPrice {
+    font-size: 32px;
+  }
+
+  .tierCta {
+    padding: 13px;
+    font-size: 14px;
+  }
+
+  .savingsNote {
+    margin-top: 14px;
+    font-size: 12px;
+  }
 }
