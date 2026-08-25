@@ -116,6 +116,20 @@ export const ARTISTS: Artist[] = [
     pos: "center top",
     flyer: true,
   },
+  {
+    name: "ERNESTO LÓPEZ",
+    isGroup: false,
+    img: "/uploads/ernesto-lopez-flyer.png",
+    pos: "center top",
+    flyer: true,
+  },
+  {
+    name: "ZAINÉ ROSABAL",
+    isGroup: false,
+    img: "/uploads/zaine-rosabal-flyer.png",
+    pos: "center top",
+    flyer: true,
+  },
 ];
 
 export const TICKET_URL = "https://mpago.li/16QBGta";

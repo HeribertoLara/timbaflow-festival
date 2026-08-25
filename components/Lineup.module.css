@@ -44,16 +44,16 @@
   color: oklch(20% 0.06 250);
 }
 
-/* Pinned-scroll wheel: tall outer wrapper (16 * vh-per-card) provides the scroll
+/* Pinned-scroll wheel: tall outer wrapper (18 * vh-per-card) provides the scroll
    budget; the inner sticky frame is the fixed 100vh "viewing window" the wheel
    spins inside, with the header pinned above it so it stays visible throughout.
    Height is a plain media-query constant (not JS-driven) since it only ever
-   takes two fixed values — keep it in sync with ARTISTS.length (16) in
+   takes two fixed values — keep it in sync with ARTISTS.length (18) in
    lib/data.ts if that array's length ever changes. */
 
 .wheelOuter {
   position: relative;
-  height: calc(16 * 26vh);
+  height: calc(18 * 26vh);
 }
 
 .wheelSticky {
@@ -275,7 +275,7 @@
 
 @media (max-width: 719px) {
   .wheelOuter {
-    height: calc(16 * 20vh);
+    height: calc(18 * 20vh);
   }
 
   .card {
