@@ -134,6 +134,9 @@ export const ARTISTS: Artist[] = [
 
 export const TICKET_URL = "https://mpago.li/16QBGta";
 
+// TODO: reemplazar con el número real de WhatsApp del negocio antes de publicar (formato: código de país + número, sin signos).
+export const WHATSAPP_NUMBER = "521XXXXXXXXXX";
+
 export type ScheduleDay = {
   /** Unique per card — used as the translation key so two cards can share the same calendar `day`. */
   id: string;
@@ -167,8 +170,8 @@ export type FullPassTier = {
 };
 
 export const FULL_PASS_TIERS: FullPassTier[] = [
-  { id: "founder", priceMxn: 2499, startDate: "2026-01-01", endDate: "2026-08-31" },
-  { id: "presale1", priceMxn: 2799, startDate: "2026-09-01", endDate: "2026-09-30" },
+  { id: "founder", priceMxn: 2499, startDate: "2026-01-01", endDate: "2026-08-26" },
+  { id: "presale1", priceMxn: 2799, startDate: "2026-08-27", endDate: "2026-09-30" },
   { id: "presale2", priceMxn: 3099, startDate: "2026-10-01", endDate: "2026-10-31" },
   { id: "presale3", priceMxn: 3399, startDate: "2026-11-01", endDate: "2026-12-04" },
 ];

@@ -8,6 +8,7 @@
     "schedule": "Schedule",
     "tickets": "Tickets",
     "location": "Location",
+    "contact": "Contact",
     "menuAriaLabel": "Menu",
     "closeAriaLabel": "Close"
   },
@@ -79,12 +80,9 @@
     "nextAriaLabel": "Next",
     "features": [
       "Live show access",
-      "Private beach access",
       "Dance workshop access",
       "Artist meet & greet",
-      "VIP stage-front area",
-      "Host hotel stay",
-      "Transfers included"
+      "VIP stage-front area"
     ],
     "savingsNote": "Save up to {amount} by grabbing the Founder Pass now",
     "tiers": {
@@ -144,6 +142,41 @@
         "a": "No, it's optional — the Full Pass works no matter where you stay, so pick whatever fits you best."
       }
     ]
+  },
+  "contact": {
+    "eyebrow": "Contact",
+    "heading": "GET IN TOUCH",
+    "subtext": "We'll reply on WhatsApp",
+    "modeInfo": "General questions",
+    "modeTickets": "I want tickets",
+    "name": "Name",
+    "namePlaceholder": "Your name",
+    "email": "Email",
+    "emailPlaceholder": "you@email.com",
+    "phone": "Phone",
+    "phonePlaceholder": "Optional",
+    "ticketQuantity": "Tickets wanted",
+    "ticketQuantityPlaceholder": "Optional",
+    "message": "Message",
+    "messagePlaceholder": "How can we help?",
+    "ticketsMessagePlaceholder": "Any questions about the pass or payment?",
+    "defaultMessage": "I'd like more information about the festival.",
+    "ticketsDefaultMessage": "I'd like more information to buy my pass.",
+    "submit": "Send on WhatsApp",
+    "closeAriaLabel": "Close",
+    "floatingAriaLabel": "Message us on WhatsApp",
+    "floatingMessage": "Hi Timba Flow 👋 I have a question about the festival.",
+    "honeypotLabel": "Company",
+    "errors": {
+      "name": "Enter your name",
+      "email": "That email isn't valid",
+      "ticketQuantity": "Between 1 and 20 tickets",
+      "form": "Something went wrong, try again"
+    },
+    "messageTemplate": {
+      "info": "Hi Timba Flow 👋\nName: {name}\nEmail: {email}\nPhone: {phone}\n\n{message}",
+      "tickets": "Hi Timba Flow 👋 I want info to buy tickets.\nName: {name}\nEmail: {email}\nPhone: {phone}\nTickets wanted: {quantity}\nCurrent pass: {tierLabel} ({tierPrice})\n\n{message}"
+    }
   },
   "footer": {
     "brand": "TIMBA FLOW · CUBAN FESTIVAL",

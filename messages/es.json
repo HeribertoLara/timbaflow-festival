@@ -8,6 +8,7 @@
     "schedule": "Horario",
     "tickets": "Boletos",
     "location": "Ubicación",
+    "contact": "Contacto",
     "menuAriaLabel": "Menú",
     "closeAriaLabel": "Cerrar"
   },
@@ -79,12 +80,9 @@
     "nextAriaLabel": "Siguiente",
     "features": [
       "Acceso a shows en vivo",
-      "Acceso a la playa privada",
       "Acceso a workshops de baile",
       "Meet & greet con artistas",
-      "Zona VIP frente al escenario",
-      "Hospedaje en hotel sede",
-      "Traslados incluidos"
+      "Zona VIP frente al escenario"
     ],
     "savingsNote": "Ahorra hasta {amount} comprando el Pase Fundador ahora",
     "tiers": {
@@ -144,6 +142,41 @@
         "a": "No, es opcional al Full Pass — puedes hospedarte donde más te acomode y disfrutar igual del festival."
       }
     ]
+  },
+  "contact": {
+    "eyebrow": "Contacto",
+    "heading": "ESCRÍBENOS",
+    "subtext": "Te respondemos por WhatsApp",
+    "modeInfo": "Dudas generales",
+    "modeTickets": "Quiero boletos",
+    "name": "Nombre",
+    "namePlaceholder": "Tu nombre",
+    "email": "Email",
+    "emailPlaceholder": "tu@email.com",
+    "phone": "Teléfono",
+    "phonePlaceholder": "Opcional",
+    "ticketQuantity": "Boletos deseados",
+    "ticketQuantityPlaceholder": "Opcional",
+    "message": "Mensaje",
+    "messagePlaceholder": "¿En qué te ayudamos?",
+    "ticketsMessagePlaceholder": "¿Alguna duda sobre el pase o el pago?",
+    "defaultMessage": "Me gustaría más información sobre el festival.",
+    "ticketsDefaultMessage": "Me gustaría más información para comprar mi pase.",
+    "submit": "Enviar por WhatsApp",
+    "closeAriaLabel": "Cerrar",
+    "floatingAriaLabel": "Escríbenos por WhatsApp",
+    "floatingMessage": "Hola Timba Flow 👋 Tengo una pregunta sobre el festival.",
+    "honeypotLabel": "Empresa",
+    "errors": {
+      "name": "Escribe tu nombre",
+      "email": "Ese email no es válido",
+      "ticketQuantity": "Entre 1 y 20 boletos",
+      "form": "Algo salió mal, intenta de nuevo"
+    },
+    "messageTemplate": {
+      "info": "Hola Timba Flow 👋\nNombre: {name}\nEmail: {email}\nTeléfono: {phone}\n\n{message}",
+      "tickets": "Hola Timba Flow 👋 Quiero información para comprar boletos.\nNombre: {name}\nEmail: {email}\nTeléfono: {phone}\nBoletos deseados: {quantity}\nPase actual: {tierLabel} ({tierPrice})\n\n{message}"
+    }
   },
   "footer": {
     "brand": "TIMBA FLOW · CUBAN FESTIVAL",
