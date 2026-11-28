@@ -84,10 +84,7 @@ export default function Tickets() {
           <div className={styles.photoCol}>
             <div className={`${styles.photoFrame} ${revealed ? styles.photoFrameRevealed : ""}`}>
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={TICKETS_BG_IMG} alt="" className={styles.photoImg} />
-              <div className={styles.ribbonClip}>
-                <span className={styles.ribbon}>{t("ribbonLabel")}</span>
-              </div>
+              <img src={TICKETS_BG_IMG} alt={t("flyerAlt")} className={styles.photoImg} />
             </div>
           </div>
         </div>

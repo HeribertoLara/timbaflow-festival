@@ -132,7 +132,7 @@ export const ARTISTS: Artist[] = [
   },
 ];
 
-export const TICKET_URL = "https://mpago.li/16QBGta";
+export const TICKET_URL = "https://mpago.la/1uLizEo";
 
 // TODO: reemplazar con el número real de WhatsApp del negocio antes de publicar (formato: código de país + número, sin signos).
 export const WHATSAPP_NUMBER = "521XXXXXXXXXX";
@@ -145,18 +145,27 @@ export type ScheduleDay = {
   mapsUrl?: string;
 };
 
-export const THE_PALM_COORDS = { lat: 20.626217, lng: -87.078045 };
+/** Hotel sede: Hotel Indigo Playa del Carmen (1a Av. Norte 300, Col. Gonzalo Guerrero). Coordenadas aproximadas, solo para JSON-LD. */
+export const VENUE = {
+  name: "Hotel Indigo Playa del Carmen",
+  streetAddress: "1a Avenida Norte 300, Col. Gonzalo Guerrero",
+  postalCode: "77720",
+  coords: { lat: 20.632, lng: -87.068 },
+};
 
-const THE_PALM_MAPS_URL = `https://www.google.com/maps/search/?api=1&query=${THE_PALM_COORDS.lat}%2C${THE_PALM_COORDS.lng}`;
+const VENUE_QUERY = encodeURIComponent("Hotel Indigo Playa del Carmen");
 
-export const THE_PALM_EMBED_SRC =
-  "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d7468.129541839497!2d-87.0780454533658!3d20.626216552466726!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8f4e433a96cbeb3d%3A0xab28630a8e2deabd!2sThe%20Palm%20at%20Playa!5e0!3m2!1ses-419!2smx!4v1785213146775!5m2!1ses-419!2smx";
+export const VENUE_MAPS_URL = `https://www.google.com/maps/search/?api=1&query=${VENUE_QUERY}`;
+
+export const VENUE_EMBED_SRC = "https://www.google.com/maps/embed?origin=mfe&pb=!1m2!2m1!1sHotel+Indigo+Playa+del+Carmen";
+
+export const HOTEL_FLYER_IMG = "/uploads/flyer-hotel-indigo.jpg";
 
 export const SCHEDULE_DAYS: ScheduleDay[] = [
-  { id: "04", day: "04", img: "/uploads/the-palm.jpg", mapsUrl: THE_PALM_MAPS_URL },
-  { id: "05", day: "05", img: "/uploads/rumba-abierta.jpg", mapsUrl: THE_PALM_MAPS_URL },
-  { id: "06", day: "06", img: "/uploads/salsa-show.jpg", mapsUrl: THE_PALM_MAPS_URL },
-  { id: "06-color-party", day: "06", img: "/uploads/color-party.webp", mapsUrl: THE_PALM_MAPS_URL },
+  { id: "04", day: "04", img: "/uploads/bg-escoge-tu-pase.jpg", mapsUrl: VENUE_MAPS_URL },
+  { id: "05", day: "05", img: "/uploads/rumba-abierta.jpg", mapsUrl: VENUE_MAPS_URL },
+  { id: "06", day: "06", img: "/uploads/salsa-show.jpg", mapsUrl: VENUE_MAPS_URL },
+  { id: "06-color-party", day: "06", img: "/uploads/color-party.webp", mapsUrl: VENUE_MAPS_URL },
   { id: "07", day: "07", img: "/uploads/catamaran.jpg" },
 ];
 
@@ -200,4 +209,7 @@ export function getActiveFullPassTier(date: Date = new Date()): FullPassTier {
   return fallback;
 }
 
-export const TICKETS_BG_IMG = "/uploads/bg-escoge-tu-pase.jpg";
+export const TICKETS_BG_IMG = "/uploads/flyer-precios-finales.jpg";
+
+/** Lowest ticket price on the "Precios Finales" flyer (Social Domingo). */
+export const LOWEST_TICKET_PRICE_MXN = 290;

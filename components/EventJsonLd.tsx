@@ -1,10 +1,9 @@
 import { getTranslations } from "next-intl/server";
-import { ARTISTS, FULL_PASS_TIERS, THE_PALM_COORDS, TICKET_URL } from "@/lib/data";
+import { ARTISTS, LOWEST_TICKET_PRICE_MXN, TICKET_URL, VENUE } from "@/lib/data";
 import { SITE_URL } from "@/lib/site";
 
 export default async function EventJsonLd({ locale }: { locale: string }) {
   const t = await getTranslations({ locale, namespace: "metadata" });
-  const lowestPrice = Math.min(...FULL_PASS_TIERS.map((tier) => tier.priceMxn));
   const pageUrl = locale === "es" ? `${SITE_URL}/` : `${SITE_URL}/en`;
 
   const jsonLd = {
@@ -20,17 +19,19 @@ export default async function EventJsonLd({ locale }: { locale: string }) {
     image: [`${SITE_URL}/opengraph-image`],
     location: {
       "@type": "Place",
-      name: "Hotel Sede The Palm",
+      name: VENUE.name,
       address: {
         "@type": "PostalAddress",
+        streetAddress: VENUE.streetAddress,
+        postalCode: VENUE.postalCode,
         addressLocality: "Playa del Carmen",
         addressRegion: "Quintana Roo",
         addressCountry: "MX",
       },
       geo: {
         "@type": "GeoCoordinates",
-        latitude: THE_PALM_COORDS.lat,
-        longitude: THE_PALM_COORDS.lng,
+        latitude: VENUE.coords.lat,
+        longitude: VENUE.coords.lng,
       },
     },
     performer: ARTISTS.map((artist) => ({
@@ -40,7 +41,7 @@ export default async function EventJsonLd({ locale }: { locale: string }) {
     offers: {
       "@type": "Offer",
       url: TICKET_URL,
-      price: String(lowestPrice),
+      price: String(LOWEST_TICKET_PRICE_MXN),
       priceCurrency: "MXN",
       availability: "https://schema.org/InStock",
     },

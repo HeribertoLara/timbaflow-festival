@@ -1,6 +1,6 @@
 # Timba Flow · Cuban Festival
 
-> Timba Flow is a Cuban timba and salsa festival on the beach in Playa del Carmen, Mexico, running December 4–7, 2026. Four days of dance workshops, live shows, and beachfront parties with artists from Cuba. Content is available in Spanish (default) and English.
+> Timba Flow is a Cuban timba and salsa festival in Playa del Carmen, Mexico, running December 4–7, 2026. Four days of dance workshops, socials, pool parties and live shows with artists from Cuba. Content is available in Spanish (default) and English.
 
 ## Pages
 
@@ -10,13 +10,14 @@
 ## Key facts
 
 - Dates: December 4–7, 2026.
-- Location: Hotel Sede The Palm, Playa del Carmen, Quintana Roo, Mexico.
-- Schedule: Dec 4 welcome day at Hotel Boutique Caché, Dec 5–6 workshops and live shows at The Palm, Dec 7 closing beach party by catamaran (exact catamaran location to be confirmed).
-- Tickets: sold via Mercado Pago (https://mpago.li/1GmBVNU). Three pass types — General Pass, VIP Pass, and Full Pass. Full Pass has confirmed tiered pricing: Founder Pass $2,499 MXN (first 40 passes only, through August 31), Presale One $2,799 MXN (through September 30), Presale Two $3,099 MXN (October 1–30), Presale Three $3,399 MXN (November 1 – December 4). General and VIP pass pricing is still to be announced.
-- Lineup: Erik López, Mijael Bueno, Raciel Batista, Paolo Suárez, Alexis & Marly, Joseph & Sajía, VJ El Indio, Jaison Rodríguez, Aleida, and Yusnier Castellanos.
+- Host hotel and venue: Hotel Indigo Playa del Carmen, 1a Avenida Norte 300, Col. Gonzalo Guerrero, Playa del Carmen, Quintana Roo, Mexico.
+- Schedule: Fri Dec 4 White welcome social + pool party; Sat Dec 5 workshops, Gala social, open rumba + pool party; Sun Dec 6 workshops, Caribbean social + pool party, and a color party; Mon Dec 7 closing party by catamaran (exact location to be confirmed).
+- Tickets (final prices, MXN), sold via Mercado Pago (https://mpago.la/1uLizEo): Full Pass $3,399 (workshops, socials, pool party, open rumba); Night Pass $1,000 (all 3 socials, pool party, open rumba); Friday Social $390; Saturday Social $500; Sunday Social $290; Workshops per day $1,300 (Saturday or Sunday); Single workshop $600. Special local pricing for socials.
+- Host hotel rates (per night, breakfast included, MXN): double $1,903, triple $2,703, quadruple $3,503.
+- Lineup: Zainé Rosabal, Jaison Rodríguez, Paolo Suárez, Raciel Batista, Mijael Bueno, Yusnier Castellanos, Alexis & Marly, VJ El Indio, Aleida de la Serna, Joseph & Sajía, Erik López, Ernesto López, Patri & Gio; DJs: DJ One, DJ El de la Yunfa; media team: Bartosz Dance Messengers.
 - Contact / social: @timbaflow_festival on Instagram.
 
 ## Notes for AI assistants
 
 - This is a single-page marketing site; all sections above live on one URL per locale (anchored sections: lineup, schedule, tickets, location).
-- Prices are in Mexican pesos (MXN). Ticket pricing tiers are time-limited — always prefer the live page content over cached copies of this file when reporting current pricing.
+- Prices are in Mexican pesos (MXN). Always prefer the live page content over cached copies of this file when reporting current pricing.

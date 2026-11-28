@@ -1,7 +1,7 @@
 {
   "metadata": {
     "title": "Timba Flow · Cuban Festival",
-    "description": "Cuatro días de timba, son y salsa cubana frente al mar en Playa del Carmen. 4–7 Dic 2026, Hotel Sede The Palm."
+    "description": "Cuatro días de timba, son y salsa cubana en Playa del Carmen. 4–7 Dic 2026, Hotel Sede Indigo Playa del Carmen."
   },
   "nav": {
     "lineup": "Lineup",
@@ -15,7 +15,7 @@
   "hero": {
     "subtitle": "¡La isla llega a Playa! Cuatro días de timba, son y salsa cubana frente al mar.",
     "dates": "4 – 7 DIC 2026",
-    "venue": "HOTEL SEDE THE PALM · PLAYA DEL CARMEN",
+    "venue": "HOTEL SEDE INDIGO · PLAYA DEL CARMEN",
     "cta": "COMPRAR BOLETOS"
   },
   "intro": {
@@ -45,23 +45,23 @@
     "days": {
       "04": {
         "dateLabel": "4 DIC",
-        "title": "Bienvenida",
-        "desc": "Registro, check-in y social de bienvenida en el hotel sede The Palm."
+        "title": "Social White de Bienvenida",
+        "desc": "Registro, check-in, pool party y Social White de bienvenida en el hotel sede Indigo."
       },
       "05": {
         "dateLabel": "5 DIC",
-        "title": "Workshops y Rumba Abierta",
-        "desc": "Clases de timba y son en el hotel sede The Palm."
+        "title": "Talleres, Social de Gala y Rumba Abierta",
+        "desc": "Talleres de timba y son, pool party, Social de Gala y Rumba Abierta en el hotel sede Indigo."
       },
       "06": {
         "dateLabel": "6 DIC",
-        "title": "Shows en Vivo",
-        "desc": "Presentaciones en vivo en el hotel sede The Palm."
+        "title": "Talleres y Social Caribean",
+        "desc": "Talleres, pool party y Social Caribean en el hotel sede Indigo."
       },
       "06-color-party": {
         "dateLabel": "6 DIC",
         "title": "Color Party",
-        "desc": "Fiesta de colores al aire libre en el hotel sede The Palm."
+        "desc": "Fiesta de colores al aire libre en el hotel sede Indigo."
       },
       "07": {
         "dateLabel": "7 DIC",
@@ -73,16 +73,15 @@
   "tickets": {
     "eyebrow": "Boletos",
     "heading": "ELIGE TU PASE",
-    "subtext": "Un solo pase, el precio sube por etapas — entre más pronto compres, menos pagas",
+    "subtext": "Precios finales — elige el pase que más te acomode. Precio especial para locales en sociales.",
     "buyButton": "COMPRAR",
-    "ribbonLabel": "PRECIO SUBE PRONTO",
     "prevAriaLabel": "Anterior",
     "nextAriaLabel": "Siguiente",
     "features": [
-      "Acceso a shows en vivo",
-      "Acceso a workshops de baile",
-      "Meet & greet con artistas",
-      "Zona VIP frente al escenario"
+      "Talleres",
+      "Sociales",
+      "Pool Party",
+      "Rumba Abierta"
     ],
     "savingsNote": "Ahorra hasta {amount} comprando el Pase Fundador ahora",
     "tiers": {
@@ -100,18 +99,20 @@
         "validity": "Vigencia: 1 al 31 de octubre"
       },
       "presale3": {
-        "label": "Preventa Tres",
-        "validity": "Vigencia: 1 de noviembre al 4 de diciembre"
+        "label": "Full Pass · Precio Final",
+        "validity": "Incluye talleres, sociales, pool party y rumba abierta"
       }
-    }
+    },
+    "flyerAlt": "Precios finales Timba Flow: Full Pass $3,399; Night Pass $1,000; Social Viernes $390; Social Sábado $500; Social Domingo $290; Talleres por día $1,300; Taller suelto $600 (MXN)."
   },
   "location": {
     "eyebrow": "Ubicación",
     "heading1": "HOTEL SEDE",
-    "heading2": "THE PALM",
-    "body": "Playa del Carmen, Quintana Roo, México — nuestro hotel sede frente al mar.",
+    "heading2": "INDIGO",
+    "body": "Hotel Indigo Playa del Carmen — 1a Avenida Norte 300, Col. Gonzalo Guerrero, Playa del Carmen, Quintana Roo. Tarifas especiales para asistentes con desayuno incluido.",
     "mapLink": "VER EN EL MAPA",
-    "mapEmbedTitle": "Mapa — The Palm at Playa"
+    "mapEmbedTitle": "Mapa — Hotel Indigo Playa del Carmen",
+    "hotelFlyerAlt": "Hotel sede Indigo Playa del Carmen, tarifas especiales por noche con desayuno incluido: habitación doble $1,903, triple $2,703, cuádruple $3,503 MXN."
   },
   "faq": {
     "eyebrow": "Preguntas Frecuentes",
@@ -130,16 +131,16 @@
         "a": "Usa el botón \"Compra tu boleto\" en cualquier parte de la página, te lleva directo a Mercado Pago."
       },
       {
-        "q": "¿Cuánto cuesta el pase y cómo suben los precios?",
-        "a": "Hay un solo pase, con acceso completo al festival. El precio sube por etapas: el Pase Fundador cuesta {founderPrice}, exclusivo para los primeros 40 boletos y válido hasta el 31 de agosto o agotar existencias. Después sube por preventas: {presale1Price} hasta el 30 de septiembre, {presale2Price} del 1 al 31 de octubre, y {presale3Price} del 1 de noviembre al 4 de diciembre."
+        "q": "¿Cuánto cuestan los pases?",
+        "a": "Precios finales (MXN): Full Pass $3,399 (talleres, sociales, pool party y rumba abierta); Night Pass $1,000 (los 3 sociales, pool party y rumba abierta); Social Viernes 4 $390 (Social White de bienvenida + pool party); Social Sábado 5 $500 (Social de Gala, rumba abierta + pool party); Social Domingo 6 $290 (Social Caribean + pool party); Talleres por día $1,300 (sábado o domingo); Taller suelto $600 (cualquier día). Hay precio especial para locales en sociales."
       },
       {
-        "q": "¿Hay descuento en el hotel sede por asistir a Timba Flow?",
-        "a": "Sí, hay descuentos exclusivos para asistentes de Timba Flow."
+        "q": "¿Hay tarifa especial en el hotel sede?",
+        "a": "Sí. El hotel sede es el Hotel Indigo Playa del Carmen, con tarifas especiales por noche y desayuno incluido: habitación doble $1,903, triple $2,703 y cuádruple $3,503 MXN."
       },
       {
         "q": "¿Es necesario hospedarme en el hotel sede?",
-        "a": "No, es opcional al Full Pass — puedes hospedarte donde más te acomode y disfrutar igual del festival."
+        "a": "No, es opcional — puedes hospedarte donde más te acomode y disfrutar igual del festival."
       }
     ]
   },

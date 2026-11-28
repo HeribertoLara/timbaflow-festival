@@ -1,12 +1,10 @@
 "use client";
 
 import { useTranslations } from "next-intl";
-import { THE_PALM_COORDS, THE_PALM_EMBED_SRC } from "@/lib/data";
+import { HOTEL_FLYER_IMG, VENUE_EMBED_SRC, VENUE_MAPS_URL } from "@/lib/data";
 import { useReveal, revealStyle } from "./useReveal";
 import styles from "./LocationSection.module.css";
 import reveal from "./reveal.module.css";
-
-const THE_PALM_MAPS_URL = `https://www.google.com/maps/search/?api=1&query=${THE_PALM_COORDS.lat}%2C${THE_PALM_COORDS.lng}`;
 
 export default function LocationSection() {
   const t = useTranslations("location");
@@ -28,13 +26,13 @@ export default function LocationSection() {
             {t("heading2")}
           </h2>
           <p className={styles.body}>{t("body")}</p>
-          <a href={THE_PALM_MAPS_URL} target="_blank" rel="noopener" className={styles.mapLink}>
+          <a href={VENUE_MAPS_URL} target="_blank" rel="noopener" className={styles.mapLink}>
             {t("mapLink")}
           </a>
         </div>
         <div className={styles.mapFrameWrap}>
           <iframe
-            src={THE_PALM_EMBED_SRC}
+            src={VENUE_EMBED_SRC}
             width="100%"
             height="100%"
             className={styles.mapFrame}
@@ -44,6 +42,10 @@ export default function LocationSection() {
             title={t("mapEmbedTitle")}
           />
         </div>
+      </div>
+      <div className={styles.hotelFlyerWrap}>
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src={HOTEL_FLYER_IMG} alt={t("hotelFlyerAlt")} className={styles.hotelFlyer} loading="lazy" />
       </div>
     </section>
   );

@@ -60,3 +60,16 @@
   border: 0;
   display: block;
 }
+
+.hotelFlyerWrap {
+  max-width: 560px;
+  margin: 64px auto 0;
+}
+
+.hotelFlyer {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 20px;
+  box-shadow: 0 30px 70px oklch(20% 0.06 250 / 0.25);
+}
